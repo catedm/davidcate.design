@@ -18,7 +18,9 @@ const VisualDesign = () => (
       <h1>Scenario Planning</h1>
       <p>
         Smartsheet’s tool for testing a plan before committing to it. I led frontend development,
-        including the filters that work across its Timeline and Capacity views.
+        including the filters that work across its Timeline and Capacity views. I also led the
+        Compare scenarios view, where people examine the differences between scenarios before they
+        commit to one.
       </p>
     </DesignHero>
 

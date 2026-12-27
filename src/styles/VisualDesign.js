@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 const INK = "#222426";
+const HEADER = "#161616"; // same as the case study pages
 const SOFT = "#5a5e63";
 const RULE = "#d5d8db";
 const OXBLOOD = "#7a1010"; // the red of the site's wave background
@@ -12,6 +13,7 @@ const sans = "'Archivo', 'Helvetica Neue', Arial, sans-serif";
 export const DesignPage = styled.main`
   width: 100%;
   align-self: stretch;
+  background: ${HEADER}; /* shows behind the header; the sheet below is white */
   font-family: ${sans};
   color: ${INK};
 

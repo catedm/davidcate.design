@@ -6,3 +6,5 @@ export * from './Button'
 export * from './Resume'
 export * from './ControlPanel'
 export * from './Portfolio'
+
+export * from './VisualDesign'

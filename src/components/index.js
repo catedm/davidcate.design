@@ -5,3 +5,5 @@ export * from "./ControlPanel";
 export * from "./TiltWrapper";
 export * from "./Portfolio";
 export * from "./CaseStudy";
+
+export * from "./VisualDesign";

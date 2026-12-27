@@ -17,7 +17,7 @@ import {
   ControlPanelWrapper,
   TiltWrapperShell,
 } from "./styles";
-import { Card, Button, Resume, ControlPanel, TiltWrapper, Portfolio } from "./components";
+import { Card, Button, Resume, ControlPanel, TiltWrapper, Portfolio, VisualDesign } from "./components";
 import { findPortfolioItem } from "./data/portfolioItems";
 import { AnimatePresence } from "framer-motion";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
@@ -28,6 +28,7 @@ const SITE_TITLE = "David Cate";
 // Browser-tab title for the current path.
 const titleForPath = (pathname) => {
   if (pathname === "/resume") return `Resume · ${SITE_TITLE}`;
+  if (pathname === "/visual-design") return `Visual design · ${SITE_TITLE}`;
   if (pathname === "/portfolio") return `Portfolio · ${SITE_TITLE}`;
   const match = pathname.match(/^\/portfolio\/([^/]+)$/);
   if (match) {
@@ -208,6 +209,7 @@ const App = () => {
               </FlexWrapper>
             }
           />
+          <Route path="/visual-design" element={<VisualDesign />} />
           <Route path="*" element={<Navigate to="/" replace />} />
           <Route
             path="/"

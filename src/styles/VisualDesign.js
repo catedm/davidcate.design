@@ -18,6 +18,7 @@ export const DesignPage = styled.main`
   color: ${INK};
 
   a:focus-visible,
+  video:focus-visible,
   button:focus-visible {
     outline: 3px solid ${OXBLOOD};
     outline-offset: 3px;
@@ -110,6 +111,22 @@ export const Work = styled.section`
     font-size: 1.125rem;
     line-height: 1.6;
   }
+  > h3 {
+    margin: 3rem 0 0.75rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  > ul {
+    max-width: 62ch;
+    margin: 0 0 2rem;
+    padding-left: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  > ul li + li {
+    margin-top: 0.35rem;
+  }
   p.note {
     margin: 0.75rem 0 3rem;
     font-size: 1rem;
@@ -124,7 +141,12 @@ export const Work = styled.section`
 export const Media = styled.figure`
   margin: 0;
 
-  img {
+  & + & {
+    margin-top: 2.5rem;
+  }
+
+  img,
+  video {
     display: block;
     width: 100%;
     height: auto;
@@ -136,6 +158,51 @@ export const Media = styled.figure`
     font-size: 1rem;
     line-height: 1.5;
     color: ${SOFT};
+  }
+`;
+
+export const ClipChapters = styled.ul`
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  border: 1px solid ${RULE};
+  border-top: 0;
+
+  li + li {
+    border-left: 1px solid ${RULE};
+  }
+  button {
+    width: 100%;
+    height: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 0;
+    background: #fff;
+    color: ${INK};
+    font: 400 1rem/1.35 ${sans};
+    text-align: left;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #f1f2f4;
+  }
+  button:focus-visible {
+    outline-offset: -3px;
+  }
+  span {
+    color: ${SOFT};
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.35rem;
+  }
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    li + li {
+      border-left: 0;
+      border-top: 1px solid ${RULE};
+    }
   }
 `;
 

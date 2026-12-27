@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ClipPlayer } from "./ClipPlayer";
 import { SyncedFilterDemo } from "./SyncedFilterDemo";
 import {
   DesignPage,
@@ -9,7 +10,17 @@ import {
   Media,
   VideoFrame,
 } from "../styles";
-import scenarioImage from "../assets/rmsp-scenario.webp";
+import liveVideo from "../assets/scenario-planning-live.mp4";
+import livePoster from "../assets/scenario-planning-live-poster.webp";
+import mockupImage from "../assets/rmsp-scenario.webp";
+
+// Moments in the live recording, in seconds.
+const liveChapters = [
+  { at: 0, title: "Timeline and capacity" },
+  { at: 25, title: "Compare scenarios" },
+  { at: 31, title: "Open a filtered scenario" },
+  { at: 46, title: "Review before applying" },
+];
 
 const VisualDesign = () => (
   <DesignPage>
@@ -45,6 +56,44 @@ const VisualDesign = () => (
           </figcaption>
         </Media>
 
+        <h2>From mockup to live product</h2>
+        <p>
+          I led the frontend work that turned the UX spec into the product people use. The mockup set
+          out a timeline of the work above a grid of everyone’s capacity.
+        </p>
+        <Media>
+          <img
+            src={mockupImage}
+            alt="Mockup of a scenario: a timeline of projects with a department filter open, above a grid of each person’s weekly capacity"
+            width="1300"
+            height="731"
+            loading="lazy"
+          />
+          <figcaption>The mockup: timeline above, capacity grid below.</figcaption>
+        </Media>
+        <Media>
+          <ClipPlayer
+            src={liveVideo}
+            poster={livePoster}
+            width="1600"
+            height="900"
+            label="Screen recording of Scenario Planning: scrolling the timeline and capacity grid, comparing scenarios, opening a filtered scenario and reviewing changes before applying them"
+            chapters={liveChapters}
+          />
+          <figcaption>The live product, with test data. 55 seconds, no sound.</figcaption>
+        </Media>
+
+        <h3>Comparing scenarios before committing</h3>
+        <p>
+          In the live product, each scenario also sits beside the current plan, so people can see what
+          it would change.
+        </p>
+        <ul>
+          <li>Every difference shows its size, colored by whether it helps or hurts the plan.</li>
+          <li>Rows open to show the projects and tasks behind a number.</li>
+          <li>Review and apply summarizes the changes and warns that they can’t be undone.</li>
+        </ul>
+
         <h2>One filter, two views</h2>
         <p>
           The timeline shows the work and the capacity grid shows who is doing it. During early access,
@@ -53,22 +102,9 @@ const VisualDesign = () => (
         </p>
         <SyncedFilterDemo />
         <p className="note">
-          A simplified version of the interaction, rebuilt for this page with sample data.
+          A simplified version of the interaction, rebuilt for this page with sample data.{" "}
+          <Link to="/portfolio/scenario-planning-filters">Read the filtering case study</Link>
         </p>
-
-        <Media>
-          <img
-            src={scenarioImage}
-            alt="Scenario Planning with a department filter open above the timeline, and the capacity grid below it"
-            width="1300"
-            height="731"
-            loading="lazy"
-          />
-          <figcaption>
-            The filter in the product, open above the timeline with capacity below.{" "}
-            <Link to="/portfolio/scenario-planning-filters">Read the filtering case study</Link>
-          </figcaption>
-        </Media>
       </Work>
 
       <footer>

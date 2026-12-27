@@ -5,3 +5,11 @@
 [build.environment]
   NODE_VERSION = "18"
   CI = "false"
+
+# Client-side routing: serve the app for every path (/resume, /portfolio/<id>, ...)
+# so deep links and page refreshes work. Real files (JS, images, /scripts) are
+# still served first because this is a non-forced rewrite.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

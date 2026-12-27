@@ -17,18 +17,36 @@ import {
   ControlPanelWrapper,
   TiltWrapperShell,
 } from "./styles";
-import { Card, Button, Resume, ControlPanel, TiltWrapper, Portfolio, CaseStudy } from "./components";
-import { portfolioSections } from "./data/portfolioItems";
+import { Card, Button, Resume, ControlPanel, TiltWrapper, Portfolio } from "./components";
+import { findPortfolioItem } from "./data/portfolioItems";
 import { AnimatePresence } from "framer-motion";
+import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
+
+const LATEST_CASE_STUDY_ID = "scenario-planning-filters";
+const SITE_TITLE = "David Cate";
+
+// Browser-tab title for the current path.
+const titleForPath = (pathname) => {
+  if (pathname === "/resume") return `Resume · ${SITE_TITLE}`;
+  if (pathname === "/portfolio") return `Portfolio · ${SITE_TITLE}`;
+  const match = pathname.match(/^\/portfolio\/([^/]+)$/);
+  if (match) {
+    const item = findPortfolioItem(match[1]);
+    if (item) return `${item.title} · ${SITE_TITLE}`;
+  }
+  return SITE_TITLE;
+};
+
+// Where Escape goes from the current path: one level up.
+const parentPath = (pathname) => {
+  if (/^\/portfolio\/[^/]+$/.test(pathname)) return "/portfolio";
+  if (pathname !== "/") return "/";
+  return null;
+};
 
 const App = () => {
-  const [resumeLayout, setResumeLayout] = useState(false);
-  const [portfolioLayout, setPortfolioLayout] = useState(false);
-  const [homeCaseStudy, setHomeCaseStudy] = useState(null);
-
-  const latestCaseStudyItem = portfolioSections
-    .flatMap((s) => s.items)
-    .find((item) => item.id === "scenario-planning-filters");
+  const location = useLocation();
+  const navigate = useNavigate();
   const [vantaEffect, setVantaEffect] = useState(null);
   const [index, setIndex] = useState(1);
   const [showPanel, setShowPanel] = useState(false);
@@ -36,15 +54,22 @@ const App = () => {
   const flexRef = useRef(null);
 
   useEffect(() => {
+    document.title = titleForPath(location.pathname);
+  }, [location.pathname]);
+
+  useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setResumeLayout(false);
-        setPortfolioLayout(false);
-      }
+      if (e.key !== "Escape") return;
+      const parent = parentPath(location.pathname);
+      if (!parent) return;
+      // An open piece closes the same way its ✕ does: back to where it was
+      // opened from, or to the grid when it was opened from a shared link.
+      if (parent === "/portfolio" && location.key !== "default") navigate(-1);
+      else navigate(parent);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [location.pathname, location.key, navigate]);
 
   const commonSettings = {
     mouseControls: true,
@@ -165,28 +190,33 @@ const App = () => {
 
   return (
     <>
-      <AnimatePresence>
-        {homeCaseStudy && (
-          <CaseStudy item={homeCaseStudy} onClose={() => setHomeCaseStudy(null)} />
-        )}
-      </AnimatePresence>
       <Vanta ref={vantaRef}>
-        {portfolioLayout && (
-          <FlexWrapper style={{ alignItems: "flex-start", alignSelf: "stretch" }}>
-            <Portfolio onClose={() => setPortfolioLayout(false)} />
-          </FlexWrapper>
-        )}
-        {resumeLayout && (
-          <FlexWrapper resumeLayout={resumeLayout}>
-            <Resume setResumeLayout={setResumeLayout} />
-          </FlexWrapper>
-        )}
-        {!resumeLayout && !portfolioLayout && (
+        <Routes>
+          <Route
+            path="/portfolio/:id?"
+            element={
+              <FlexWrapper style={{ alignItems: "flex-start", alignSelf: "stretch" }}>
+                <Portfolio onClose={() => navigate("/")} />
+              </FlexWrapper>
+            }
+          />
+          <Route
+            path="/resume"
+            element={
+              <FlexWrapper resumeLayout={true}>
+                <Resume setResumeLayout={() => navigate("/")} />
+              </FlexWrapper>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route
+            path="/"
+            element={
           <FlexWrapper
             variants={wrapper}
             initial="hidden"
             animate="visible"
-            resumeLayout={resumeLayout}
+            resumeLayout={false}
             ref={flexRef}
           >
             <TiltWrapperShell>
@@ -228,11 +258,11 @@ const App = () => {
                 <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
                   <Card
                     hideContent={hideContent}
-                    setResumeLayout={setResumeLayout}
-                    setPortfolioLayout={setPortfolioLayout}
-                    resumeLayout={resumeLayout}
+                    setResumeLayout={() => navigate("/resume")}
+                    setPortfolioLayout={() => navigate("/portfolio")}
+                    resumeLayout={false}
                     vantaEffect={currentEffectConfig}
-                    onOpenCaseStudy={() => setHomeCaseStudy(latestCaseStudyItem)}
+                    onOpenCaseStudy={() => navigate(`/portfolio/${LATEST_CASE_STUDY_ID}`)}
                   />
                   <ControlPanelWrapper
                     className="desktop-control-panel"
@@ -253,7 +283,9 @@ const App = () => {
                 </div>
               </LeftCol>
           </FlexWrapper>
-        )}
+            }
+          />
+        </Routes>
       </Vanta>
     </>
   );

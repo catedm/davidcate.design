@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { portfolioSections } from "../data/portfolioItems";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
+import { portfolioSections, findPortfolioItem } from "../data/portfolioItems";
 import { CaseStudy } from "./CaseStudy";
 import {
   PortfolioGrid,
@@ -35,10 +36,24 @@ const cellVariants = {
 };
 
 const Portfolio = ({ onClose }) => {
-  const [selected, setSelected] = useState(null);
-  const [caseStudyItem, setCaseStudyItem] = useState(null);
-
+  // The open piece comes from the URL: /portfolio/<id>.
+  const { id } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const openItem = id ? findPortfolioItem(id) : null;
+  const caseStudyItem = openItem && openItem.caseStudy ? openItem : null;
+  const selected = openItem && !openItem.caseStudy ? openItem : null;
   const anyOpen = selected || caseStudyItem;
+
+  const openPiece = (item) => navigate(`/portfolio/${item.id}`);
+  // Opened from inside the site (grid or home): go back to where we came from.
+  // Opened from a shared link: fall back to the grid.
+  const closePiece = () => {
+    if (location.key !== "default") navigate(-1);
+    else navigate("/portfolio");
+  };
+
+  if (id && !openItem) return <Navigate to="/portfolio" replace />;
 
   return (
     <div style={{ width: "100%", position: "relative", paddingBottom: "3rem" }}>
@@ -81,7 +96,7 @@ const Portfolio = ({ onClose }) => {
             variants={cellVariants}
             onClick={() => {
               if (anyOpen) return;
-              if (item.caseStudy) { setCaseStudyItem(item); } else { setSelected(item); }
+              openPiece(item);
             }}
             style={{
               opacity: anyOpen && (!selected || selected.id !== item.id) && (!caseStudyItem || caseStudyItem.id !== item.id) ? 0.25 : 1,
@@ -112,7 +127,7 @@ const Portfolio = ({ onClose }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => { setSelected(null); setCaseStudyItem(null); }}
+              onClick={closePiece}
             />
             <div
               key="overlay-container"
@@ -129,7 +144,7 @@ const Portfolio = ({ onClose }) => {
               {caseStudyItem ? (
                 <CaseStudy
                   item={caseStudyItem}
-                  onClose={() => setCaseStudyItem(null)}
+                  onClose={closePiece}
                 />
               ) : (
                 <ExpandedCard
@@ -141,7 +156,7 @@ const Portfolio = ({ onClose }) => {
                 >
                   <ExpandedHeroGradient />
                   <CloseButton
-                    onClick={() => setSelected(null)}
+                    onClick={closePiece}
                     style={{ position: "absolute", top: "1rem", right: "1rem" }}
                   >
                     ✕

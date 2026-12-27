@@ -403,3 +403,8 @@ export const portfolioItems = [
     url: "https://github.com/catedm",
   },
 ];
+
+// Every routable piece (featured + secondary sections), looked up by its id,
+// which is also its URL: /portfolio/<id>.
+export const findPortfolioItem = (id) =>
+  portfolioSections.flatMap((s) => s.items).find((item) => item.id === id);

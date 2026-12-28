@@ -7,3 +7,5 @@ export * from "./Portfolio";
 export * from "./CaseStudy";
 
 export * from "./VisualDesign";
+
+export * from "./ThinkingInSystems";

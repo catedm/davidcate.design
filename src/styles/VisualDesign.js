@@ -105,6 +105,9 @@ export const Work = styled.section`
     font-size: 2.25rem;
     line-height: 1.2;
   }
+  > h2:first-child {
+    margin-top: 0;
+  }
   p {
     max-width: 62ch;
     margin: 0 0 1.5rem;

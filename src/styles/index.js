@@ -8,3 +8,5 @@ export * from './ControlPanel'
 export * from './Portfolio'
 
 export * from './VisualDesign'
+
+export * from './ThinkingInSystems'

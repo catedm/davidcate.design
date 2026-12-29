@@ -102,6 +102,9 @@ export const Work = styled.section`
     font-size: 1.125rem;
     line-height: 1.6;
   }
+  > figure + p {
+    margin-top: 1.5rem;
+  }
   > h2:first-child {
     margin-top: 0;
   }

@@ -10,7 +10,7 @@ export const workPages = [
     path: "/work/component-library",
     skill: "Component architecture and standards",
     title: "Component libraries",
-    summary: "Growing a shared library to about 30 components, and setting the bar new ones have to meet.",
+    summary: "Taking a design from Figma to Storybook to production, and improving the shared library along the way.",
   },
   {
     path: "/work/timeline-filtering",

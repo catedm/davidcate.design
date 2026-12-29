@@ -49,6 +49,23 @@ export const SkillList = styled.ul`
   }
 `;
 
+/* Two figures side by side */
+
+export const MediaPair = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 0 0 2rem;
+
+  && figure + figure {
+    margin-top: 0;
+  }
+
+  @media (max-width: 710px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
 /* Demo pieces shared by the /work pages */
 
 export const DemoBody = styled.div`

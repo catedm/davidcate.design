@@ -1,14 +1,5 @@
 import styled from "styled-components";
-
-const INK = "#222426";
-const HEADER = "#161616"; // same as the case study pages
-const SOFT = "#5a5e63";
-const RULE = "#d5d8db";
-const OXBLOOD = "#7a1010"; // the red of the site's wave background
-const DEPT = { Creative: "#ffb8dc", Engineering: "#a9c2ff", Product: "#9fe3d6" };
-
-const serif = "'Vollkorn', Georgia, serif";
-const sans = "'Archivo', 'Helvetica Neue', Arial, sans-serif";
+import { INK, HEADER, SOFT, RULE, OXBLOOD, DEPT, serif, sans } from "./palette";
 
 export const DesignPage = styled.main`
   width: 100%;
@@ -110,6 +101,12 @@ export const Work = styled.section`
     margin: 0 0 1.5rem;
     font-size: 1.125rem;
     line-height: 1.6;
+  }
+  > figure + p {
+    margin-top: 1.5rem;
+  }
+  > h2:first-child {
+    margin-top: 0;
   }
   > h3 {
     margin: 3rem 0 0.75rem;

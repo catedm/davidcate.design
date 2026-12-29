@@ -16,7 +16,7 @@ const WorkPage = ({ title, intro, children }) => {
       <DesignSheet>
         <Work>{children}</Work>
         <footer>
-          <Link to="/work">Work by skill</Link>
+          <Link to="/work">Selected work</Link>
           <Link to="/portfolio">All projects</Link>
           <Link to="/resume">Resume</Link>
           <a href="https://www.linkedin.com/in/david-cate-73363b84/" target="_blank" rel="noopener noreferrer">

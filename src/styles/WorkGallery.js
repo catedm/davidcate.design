@@ -1,238 +1,286 @@
 import styled from "styled-components";
-import { INK, HEADER, SOFT, RULE, DEPT, serif, sans } from "./palette";
+import { INK, HEADER, DEPT, sans } from "./palette";
 
-// The dark /work index: each piece is a color field with the product on it.
+// The dark /work index: a row per project, picture on the left, words on the right.
 const QUIET = "#b4b8bd"; // secondary text on HEADER
-const LINE = "#3a3d40";
+const RAISED = "#222426"; // tags, and a row under the pointer
 const TONES = {
-  oxblood: "#5c0c0c",
-  slate: "#c3c8de", // the capacity grid's own cells
-  pink: DEPT.Creative,
-  blue: DEPT.Engineering,
-  mint: DEPT.Product,
+  oxblood: "#5c0c0c", // the site's wave background
+  slate: "#3d4366", // the rest are deep versions of the product's own colors
+  plum: "#54203c",
+  teal: "#0f4d45",
+  navy: "#1d3169",
   ink: INK,
 };
-const SHAPES = { wide: "16 / 9", pair: "5 / 4", panel: "5 / 4", band: "auto" };
-const PHONE_SHAPES = { ...SHAPES, wide: "5 / 4", panel: "auto" };
+const STACK = "@media (max-width: 960px)";
 
 export const GalleryPage = styled.main`
   width: 100%;
   align-self: stretch;
   box-sizing: border-box;
-  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
   background: ${HEADER};
   color: #fff;
   font-family: ${sans};
 
-  > * {
-    max-width: 1360px;
-    margin-left: auto;
-    margin-right: auto;
+  > header,
+  > footer {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  > header {
+    padding: 9rem 0 3rem;
+  }
+  h1 {
+    border: 0;
+    font-family: ${sans};
+    font-weight: 500;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  > header p {
+    max-width: 46ch;
+    margin: 1rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: ${QUIET};
+  }
+  > footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    padding: 4rem 0;
+    font-size: 1.0625rem;
   }
   a {
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.25em;
   }
   a:focus-visible,
   button:focus-visible {
     outline: 3px solid #fff;
     outline-offset: 3px;
   }
+
+  ${STACK} {
+    > header {
+      padding: 7rem 0 2rem;
+    }
+  }
 `;
 
-export const GalleryTop = styled.nav`
+export const GalleryNav = styled.nav`
+  position: fixed;
+  z-index: 2;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  padding: 2rem 0;
-  font-size: 1.125rem;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+  background: ${RAISED};
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 
-  a:first-child {
-    margin-right: auto;
-  }
-`;
-
-export const GalleryHero = styled.header`
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  gap: 3rem;
-  align-items: end;
-  padding: clamp(2.5rem, 7vw, 6rem) 0 clamp(3rem, 6vw, 5rem);
-
-  h1 {
-    border: 0;
-    font-family: ${serif};
-    font-weight: 400;
-    font-size: clamp(3rem, 8vw, 7rem);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
-  }
-  p {
-    max-width: 40ch;
-    margin: 1.5rem 0 0;
-    font-size: 1.25rem;
-    line-height: 1.5;
-    color: ${QUIET};
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  li {
-    border-top: 1px solid ${LINE};
-  }
-  li a {
-    display: block;
-    padding: 0.6rem 0;
-    font-size: 1.0625rem;
-    line-height: 1.35;
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    white-space: nowrap;
     text-decoration: none;
   }
-  li a:hover {
-    text-decoration: underline;
+  a:hover,
+  a[aria-current] {
+    background: #3a3d40;
+  }
+  a[data-main] {
+    background: #fff;
+    color: ${INK};
+  }
+  a[data-main]:hover {
+    background: #dfe1e3;
   }
 
-  @media (max-width: 860px) {
-    grid-template-columns: 1fr;
+  @media (max-width: 420px) {
+    a {
+      padding: 0 0.75rem;
+      font-size: 0.9375rem;
+    }
+  }
+  @media (max-width: 360px) {
+    gap: 0;
+    a {
+      padding: 0 0.55rem;
+    }
   }
 `;
 
 export const Gallery = styled.div`
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(3.5rem, 7vw, 6.5rem) clamp(1.5rem, 3vw, 2.5rem);
-  padding-bottom: clamp(4rem, 8vw, 7rem);
+  gap: 1.5rem;
+  max-width: 1288px;
+  margin: 0 auto;
 
-  @media (max-width: 860px) {
-    grid-template-columns: minmax(0, 1fr);
+  ${STACK} {
+    gap: 4rem;
   }
 `;
 
-/* The title link covers the whole piece; buttons inside a stage sit above it. */
+/* The title link covers the whole row; the pause button sits above it. The
+   negative margin lines pictures up with the page heading, and leaves room for
+   the hover panel around them. */
 export const Piece = styled.article`
   position: relative;
-  min-width: 0;
-  scroll-margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 10fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 24px;
+  transition: background-color 0.2s ease-out;
 
-  &[data-wide] {
-    grid-column: 1 / -1;
-  }
   h2 a::after {
     content: "";
     position: absolute;
     inset: 0;
+    border-radius: 24px;
   }
   button {
     z-index: 1;
   }
-  &:hover h2 a {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
+  .more svg {
+    transition: transform 0.2s ease-out;
+  }
+
+  @media (hover: hover) and (min-width: 961px) {
+    &:hover {
+      background: #1f2123;
+    }
+    &:hover .tags li {
+      background: #33363a;
+    }
+    &:hover .more svg {
+      transform: translateX(4px);
+    }
+  }
+  @media (max-width: 1336px) {
+    margin: 0 -1.5rem;
+  }
+  ${STACK} {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .more svg {
+      transition: none;
+    }
   }
 `;
 
 export const PieceText = styled.div`
-  padding-top: 1.5rem;
-
-  p {
-    max-width: 52ch;
+  ul {
+    display: flex;
+    flex-wrap: wrap;
     margin: 0;
-    font-size: 1.125rem;
-    line-height: 1.55;
+    padding: 0;
+    list-style: none;
+  }
+  .meta {
+    font-size: 0.9375rem;
+    line-height: 1.4;
     color: ${QUIET};
   }
-  p.skill-name {
-    font-size: 1.0625rem;
-  }
-  p.fact {
-    margin: 0.75rem 0 0.35rem;
-    font-weight: 600;
-    color: #fff;
+  .meta li + li::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 0.6rem;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
   }
   h2 {
-    margin: 0.35rem 0 0;
-    font-family: ${serif};
+    margin: 0.75rem 0 0;
+    font-family: ${sans};
     font-style: normal;
-    font-weight: 400;
-    font-size: clamp(2rem, 3vw, 2.625rem);
-    line-height: 1.12;
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    line-height: 1.22;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
   h2 a {
     text-decoration: none;
   }
-
-  @media (min-width: 861px) {
-    ${Piece}[data-wide] & {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 3rem;
-    }
-    ${Piece}[data-wide] & h2 {
-      font-size: clamp(2.5rem, 4.4vw, 3.75rem);
-    }
-    ${Piece}[data-wide] & p.fact {
-      margin-top: 0;
-    }
+  p {
+    max-width: 56ch;
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: ${QUIET};
+  }
+  p.result {
+    color: #fff;
+  }
+  p.result strong {
+    margin-right: 0.15rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+  .tags {
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .tags li {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: ${RAISED};
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: #d5d8db;
+    transition: background-color 0.2s ease-out;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
   }
 `;
 
+/* The screen is a little larger than its stage and runs off two edges, so the
+   product stays readable at this size. */
 export const Stage = styled.div`
   position: relative;
   overflow: hidden;
-  aspect-ratio: ${(p) => SHAPES[p.shape || "pair"]};
-  border-radius: 6px;
+  overflow: clip; /* unlike hidden, focus can't scroll it */
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
   background: ${(p) => TONES[p.tone]};
 
-  > p {
-    margin: 0;
-    padding: 0 6% 1.5rem;
-    font-size: 1rem;
-    color: #fff;
-  }
-
-  @media (max-width: 600px) {
-    aspect-ratio: ${(p) => PHONE_SHAPES[p.shape || "pair"]};
-  }
-`;
-
-/* A product screen centered on its stage. On phones a wide one is enlarged and
-   cropped from the side named by data-keep, so it stays readable. */
-export const Screen = styled.div`
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-
-  img,
   video {
+    position: absolute;
+    top: 8%;
+    left: 6%;
     display: block;
-    width: 86%;
+    width: 112%;
     height: auto;
-    border-radius: 6px;
+    border-radius: 8px 0 0 0;
     background: #fff;
   }
-
-  @media (max-width: 600px) {
-    &[data-keep] {
-      display: flex;
-      align-items: center;
-    }
-    &[data-keep="right"] {
-      justify-content: flex-end;
-    }
-    &[data-keep] img,
-    &[data-keep] video {
-      flex: none;
-      width: 132%;
-    }
-    &[data-keep="left"] > :first-child {
-      margin-left: 7%;
-    }
-    &[data-keep="right"] > :first-child {
-      margin-right: 7%;
-    }
+  video[height="1000"] {
+    left: 14%;
+    width: 72%;
+    border-radius: 8px;
   }
 `;
 
@@ -246,108 +294,13 @@ export const ClipToggle = styled.button`
   height: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 50%;
   background: ${HEADER};
   color: #fff;
   cursor: pointer;
 
   &:hover {
     background: #000;
-  }
-`;
-
-export const FilterPanel = styled.div`
-  position: absolute;
-  inset: 9% 8%;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  box-sizing: border-box;
-  padding: clamp(1rem, 2vw, 1.5rem);
-  border-radius: 6px;
-  background: #fff;
-  color: ${INK};
-
-  button {
-    position: relative;
-  }
-  button:focus-visible {
-    outline-color: ${INK};
-  }
-  ul {
-    flex: 1;
-    display: grid;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  p {
-    margin: 0;
-    font-size: 1rem;
-    color: ${SOFT};
-  }
-
-  @media (max-width: 600px) {
-    position: relative;
-    inset: auto;
-    margin: 8%;
-
-    li {
-      height: 2rem;
-    }
-    button {
-      padding: 0 0.6rem;
-    }
-  }
-`;
-
-export const FilterBar = styled.li`
-  display: flex;
-  align-items: stretch;
-  background: linear-gradient(90deg, ${RULE} 1px, transparent 1px) 0 0 / 20% 100%;
-
-  span {
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    padding: 0 0.6rem;
-    border-radius: 3px;
-    background: ${(p) => DEPT[p.dept]};
-    font-size: 1rem;
-    line-height: 1.1;
-    white-space: nowrap;
-    transition: background-color 0.2s ease-out;
-  }
-  &[data-out="true"] span {
-    background: #eef0f2;
-    color: ${SOFT};
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    span {
-      transition: none;
-    }
-  }
-`;
-
-export const LayeredScreens = styled.div`
-  img {
-    position: absolute;
-    display: block;
-    height: auto;
-    border-radius: 6px;
-  }
-  img:first-child {
-    top: 8%;
-    left: 8%;
-    width: 150%;
-  }
-  img:last-child {
-    right: -14%;
-    bottom: -6%;
-    width: 84%;
-    box-shadow: 0 0 0 6px ${DEPT.Engineering};
   }
 `;
 
@@ -366,8 +319,8 @@ export const RunSheet = styled.ol`
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding: clamp(0.7rem, 1.6vw, 1.25rem) 0;
-    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    padding: clamp(0.5rem, 1.4vw, 1.1rem) 0;
+    font-size: clamp(1.125rem, 1.9vw, 1.5rem);
     line-height: 1.2;
   }
   li + li {
@@ -379,37 +332,26 @@ export const RunSheet = styled.ol`
   }
   small {
     display: block;
-    margin-top: 0.4rem;
+    margin-top: 0.35rem;
     font-size: 1rem;
     color: ${QUIET};
   }
   li[data-result="Failed"] strong {
-    color: #ff9d94;
     font-weight: 600;
+    color: #ff9d94;
   }
 `;
 
 export const ReviewField = styled.div`
+  position: absolute;
+  inset: 0 8%;
   display: grid;
-  grid-template-columns: repeat(65, 1fr);
-  gap: clamp(3px, 0.45vw, 7px);
-  padding: clamp(2.5rem, 6vw, 5rem) 6% 1.5rem;
+  grid-template-columns: repeat(25, 1fr);
+  gap: clamp(3px, 0.5vw, 7px);
+  align-content: center;
 
   i {
     aspect-ratio: 1;
     background: ${DEPT.Creative};
   }
-
-  @media (max-width: 860px) {
-    grid-template-columns: repeat(25, 1fr);
-  }
-`;
-
-export const GalleryFooter = styled.footer`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  padding: 2rem 0 4rem;
-  border-top: 1px solid ${LINE};
-  font-size: 1.125rem;
 `;

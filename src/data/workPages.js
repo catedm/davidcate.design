@@ -1,58 +1,90 @@
 // The /work index, in page order. Each piece backs one skill with a real
-// project. `fact` is the line a visitor should remember; `wide` pieces take the
-// full row and the rest sit in pairs.
+// project. `title` is the name of its page, `headline` is what the index calls
+// it, and `lead` is the start of the result line, shown larger.
 export const workPages = [
   {
     path: "/visual-design",
     skill: "Frontend leadership",
+    company: "Smartsheet",
     title: "Scenario Planning",
-    fact: "I led the frontend, from UX spec to shipped product.",
-    summary: "Smartsheet’s tool for testing a plan before committing to it.",
-    wide: true,
+    headline: "Scenario Planning, a way to test a plan before committing to it",
+    lead: "Frontend lead",
+    result: "from UX spec to shipped product",
+    summary:
+      "I led the frontend of the timeline, the capacity grid and the view that compares one plan with another.",
+    tags: ["Product UI", "Synced filters", "Early access feedback"],
   },
   {
     path: "/work/capacity-grid",
     skill: "Performance and production issues",
+    company: "Smartsheet",
     title: "A faster capacity grid",
-    fact: "Visible rows went from 18.2 seconds to 4.3.",
-    summary: "Finding out why a grid lagged on large plans, and fixing it without a rewrite.",
+    headline: "A faster capacity grid for large resource plans",
+    lead: "18.2 to 4.3 seconds",
+    result: "to fill in the visible rows, timed on one plan",
+    summary:
+      "Customers said the grid was laggy. I traced it to how we used the grid library, and fixed that instead of rewriting it.",
+    tags: ["AG Grid", "State management", "Rendering"],
   },
   {
     path: "/work/timeline-filtering",
     skill: "Cross-functional technical design",
+    company: "Smartsheet",
     title: "Timeline filtering",
-    fact: "Three teams, one API contract, shipped on schedule.",
-    summary: "Turning a customer request into a technical plan, then building the unfamiliar half myself.",
+    headline: "Timeline filtering, planned and shipped across three teams",
+    lead: "3 teams",
+    result: "one API contract, shipped on schedule",
+    summary:
+      "As tech lead I turned a customer request into a technical plan, then built the data layer in a service I’d never worked in.",
+    tags: ["Tech lead", "API design", "Data layer"],
   },
   {
     path: "/work/compare-scenarios",
     skill: "Customer advocacy",
+    company: "Smartsheet",
     title: "Numbers people can trust",
-    fact: "Launched on time, with accurate numbers.",
-    summary: "Choosing a brief wait over a wrong number in the view customers decide from.",
-    wide: true,
+    headline: "Comparing scenarios with numbers people can trust",
+    lead: "1 month",
+    result: "to launch, and it shipped on time",
+    summary:
+      "Customers decide from this view, so it waits a moment for the right number instead of showing an old one.",
+    tags: ["Figma to code", "Claude Code", "Loading states"],
   },
   {
     path: "/work/component-library",
     skill: "Component architecture and standards",
+    company: "Smartsheet and Flexera",
     title: "Component libraries",
-    fact: "From two or three components to about 30 at Flexera.",
-    summary: "Taking designs from Figma to Storybook to production, and improving the shared library along the way.",
+    headline: "Component libraries, from Figma to Storybook to production",
+    lead: "About 30",
+    result: "components at Flexera, up from two or three",
+    summary:
+      "I build each piece on its own first, with its loading and disabled states, and check accessibility before it’s shared.",
+    tags: ["Storybook", "Accessibility", "Design tokens"],
   },
   {
     path: "/work/release-checks",
     skill: "Tooling and automation",
+    company: "Smartsheet",
     title: "Checks on every release",
-    fact: "One test, running in three teams’ pipelines.",
-    summary: "It uses the product like a customer, and early on it caught a missing toolbar button.",
+    headline: "A test that uses the product like a customer, on every release",
+    lead: "3 teams",
+    result: "run it in their own pipelines",
+    summary:
+      "It signs in, creates a real plan and checks the page. Early on it caught a missing toolbar button.",
+    tags: ["End-to-end tests", "CI", "Datadog"],
   },
   {
     path: "/work/mentoring",
     skill: "Mentoring and technical guidance",
+    company: "Smartsheet",
     title: "Teaching the workflow",
-    fact: "325 merge requests reviewed, from 43 people across 13 repositories.",
-    summary: "Code review, written guidelines and hands-on training that keep going without me.",
-    wide: true,
+    headline: "Teaching the workflow, so a team can do it without me",
+    lead: "325",
+    result: "merge requests reviewed, from 43 people across 13 repositories",
+    summary:
+      "I also trained five engineers to test AI agents, and wrote the guidelines for how my team tests.",
+    tags: ["Code review", "AI evals", "Training"],
   },
 ];
 

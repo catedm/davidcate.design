@@ -1,78 +1,72 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useScrollToTop } from "../useScrollToTop";
-import {
-  GalleryPage,
-  GalleryTop,
-  GalleryHero,
-  Gallery,
-  Piece,
-  PieceText,
-  GalleryFooter,
-} from "../../styles";
+import { GalleryPage, GalleryNav, Gallery, Piece, PieceText } from "../../styles";
 import { workPages } from "../../data/workPages";
 import { stages } from "./stages";
-
-const anchorFor = (path) => path.split("/").pop();
 
 const WorkIndex = () => {
   useScrollToTop();
   return (
     <GalleryPage>
-      <GalleryTop aria-label="Site">
+      <GalleryNav aria-label="Site">
         <Link to="/">David Cate</Link>
-        <Link to="/portfolio">All projects</Link>
-        <Link to="/resume">Resume</Link>
-      </GalleryTop>
+        <Link to="/work" aria-current="page">
+          Work
+        </Link>
+        <Link to="/portfolio">Projects</Link>
+        <Link to="/resume" data-main>
+          Resume
+        </Link>
+      </GalleryNav>
 
-      <GalleryHero>
-        <div>
-          <h1>Work by skill</h1>
-          <p>
-            What I do as a senior frontend engineer, with a real project behind each part of it.
-          </p>
-        </div>
-        <nav aria-label="Skills on this page">
-          <ul>
-            {workPages.map(({ path, skill }) => (
-              <li key={path}>
-                <a href={`#${anchorFor(path)}`}>{skill}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </GalleryHero>
+      <header>
+        <h1>Selected work</h1>
+        <p>What I do as a senior frontend engineer, with a real project behind each part of it.</p>
+      </header>
 
       <Gallery>
-        {workPages.map(({ path, skill, title, fact, summary, wide }) => {
+        {workPages.map(({ path, skill, company, headline, lead, result, summary, tags }) => {
           const Stage = stages[path];
           return (
-            <Piece key={path} id={anchorFor(path)} data-wide={wide || undefined}>
+            <Piece key={path}>
               <Stage />
               <PieceText>
-                <div>
-                  <p className="skill-name">{skill}</p>
-                  <h2>
-                    <Link to={path}>{title}</Link>
-                  </h2>
-                </div>
-                <div>
-                  <p className="fact">{fact}</p>
-                  <p>{summary}</p>
-                </div>
+                <ul className="meta">
+                  <li>{skill}</li>
+                  <li>{company}</li>
+                </ul>
+                <h2>
+                  <Link to={path}>{headline}</Link>
+                </h2>
+                <p className="result">
+                  <strong>{lead}</strong> {result}
+                </p>
+                <p>{summary}</p>
+                <ul className="tags" aria-label="Tags">
+                  {tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                <span className="more" aria-hidden="true">
+                  Read case study
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+                    <path d="M2 8h11M9 4l4 4-4 4" />
+                  </svg>
+                </span>
               </PieceText>
             </Piece>
           );
         })}
       </Gallery>
 
-      <GalleryFooter>
+      <footer>
         <Link to="/portfolio">All projects</Link>
         <Link to="/resume">Resume</Link>
         <a href="https://www.linkedin.com/in/david-cate-73363b84/" target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
-      </GalleryFooter>
+      </footer>
     </GalleryPage>
   );
 };

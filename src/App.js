@@ -45,7 +45,7 @@ const SITE_TITLE = "David Cate";
 const titleForPath = (pathname) => {
   if (pathname === "/resume") return `Resume · ${SITE_TITLE}`;
   if (pathname === "/visual-design") return `Visual design · ${SITE_TITLE}`;
-  if (pathname === "/work") return `Work by skill · ${SITE_TITLE}`;
+  if (pathname === "/work") return `Selected work · ${SITE_TITLE}`;
   const workPage = findWorkPage(pathname);
   if (workPage) return `${workPage.title} · ${SITE_TITLE}`;
   if (pathname === "/portfolio") return `Portfolio · ${SITE_TITLE}`;

@@ -146,21 +146,6 @@ export const PlanBar = styled.span`
   }
 `;
 
-export const LoadGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  grid-auto-rows: 2rem;
-  gap: 2px;
-
-  @media (max-width: 710px) {
-    /* Four columns keep the percentages readable on a phone. */
-    grid-template-columns: repeat(4, 1fr);
-    > :nth-child(n + 25) {
-      display: none;
-    }
-  }
-`;
-
 export const CompareTable = styled.table`
   width: 100%;
   table-layout: fixed;

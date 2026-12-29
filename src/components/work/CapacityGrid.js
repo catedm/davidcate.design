@@ -1,86 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { WorkPage } from "./WorkPage";
-import { ModeToggle } from "./ModeToggle";
-import {
-  Media,
-  DemoFrame,
-  DemoBody,
-  DemoButton,
-  DemoStatus,
-  CapacityCell,
-  LoadGrid,
-} from "../../styles";
+import { Media } from "../../styles";
+import loadVideo from "../../assets/capacity-grid-before-after.mp4";
+import loadPoster from "../../assets/capacity-grid-before-after-poster.webp";
 import gridImage from "../../assets/capacity-grid-live.webp";
-
-const ROWS = 6;
-const COLS = 8;
-const CELLS = ROWS * COLS;
-// Sample data, invented for this demo.
-const loads = Array.from({ length: CELLS }, (_, i) => ((i * 7) % 11) * 10);
-// 29 shares no factor with 48, so this visits every cell once, out of order.
-const popOrder = Array.from({ length: CELLS }, (_, i) => (i * 29) % CELLS);
-
-const LoadDemo = () => {
-  const [mode, setMode] = useState("before");
-  const [run, setRun] = useState(0);
-  const [shown, setShown] = useState(CELLS);
-
-  // Runs on "Load the grid" and on a mode change, but not on first view.
-  useEffect(() => {
-    if (run === 0) return undefined;
-    setShown(0);
-    if (mode === "after") {
-      const timer = setTimeout(() => setShown(CELLS), 600);
-      return () => clearTimeout(timer);
-    }
-    const timer = setInterval(() => setShown((n) => Math.min(n + 1, CELLS)), 40);
-    return () => clearInterval(timer);
-  }, [run, mode]);
-
-  const loading = shown < CELLS;
-  const visible = new Set(popOrder.slice(0, shown));
-
-  return (
-    <DemoFrame>
-      <ModeToggle
-        name="grid-load"
-        legend="How the grid loads"
-        value={mode}
-        onChange={(next) => {
-          setMode(next);
-          setRun(run + 1);
-        }}
-        options={[
-          { value: "before", label: "Before: cell by cell" },
-          { value: "after", label: "After: all at once" },
-        ]}
-      />
-      <DemoBody>
-        <LoadGrid aria-hidden="true">
-          {loads.map((load, i) =>
-            visible.has(i) ? (
-              <CapacityCell key={i} load={load}>
-                {load}%
-              </CapacityCell>
-            ) : (
-              <span key={i} />
-            )
-          )}
-        </LoadGrid>
-        <DemoButton type="button" onClick={() => setRun(run + 1)}>
-          Load the grid
-        </DemoButton>
-      </DemoBody>
-      <DemoStatus role="status">
-        {loading
-          ? "Loading…"
-          : mode === "before"
-          ? "Each cell popped into place on its own, both on load and while scrolling."
-          : "After a brief load, the whole grid appears together."}
-      </DemoStatus>
-    </DemoFrame>
-  );
-};
 
 const CapacityGrid = () => (
   <WorkPage
@@ -99,12 +22,33 @@ const CapacityGrid = () => (
 
     <h2>What customers saw</h2>
     <p>
-      Scrolling stuttered in both directions, and cells popped into place one at a time. Load the grid
-      each way to see the difference.
+      Scrolling stuttered in both directions, and cells popped into place a few at a time. These are
+      recordings of the same plan loading before and after the fix.
     </p>
-    <LoadDemo />
+    <Media>
+      <video
+        controls
+        muted
+        playsInline
+        preload="none"
+        poster={loadPoster}
+        width="1280"
+        height="1000"
+        aria-label="Two recordings of the same capacity grid loading, one above the other. Before the fix, rows fill in one at a time and the last arrives after 18.2 seconds. After it, most rows fill in within 2 seconds and the last at 4.3 seconds."
+      >
+        <source src={loadVideo} type="video/mp4" />
+      </video>
+      <figcaption>
+        The same plan, before and after, at normal speed. 21 seconds, no sound.
+      </figcaption>
+    </Media>
+    <p>
+      Before, the visible rows took about 18 seconds to fill in, one after another. After, most were
+      there within 2 seconds and the last in just over 4.
+    </p>
     <p className="note">
-      A slowed-down imitation with sample data. It shows the behavior, not measured timings.
+      Timed from when the empty grid appears until its last visible row fills in. It’s one recording of
+      each, so treat the times as an example rather than a benchmark. Names are cropped out.
     </p>
 
     <h2>Finding the cause before choosing the fix</h2>
@@ -124,7 +68,7 @@ const CapacityGrid = () => (
     <p>
       I upgraded AG Grid and refactored how we used it. I also reviewed state across the feature and
       removed inconsistencies that were causing extra re-renders. Scrolling became smooth, and the grid
-      now appears all at once.
+      fills in within a few seconds instead of row by row.
     </p>
   </WorkPage>
 );

@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ClipPlayer } from "./ClipPlayer";
 import { SyncedFilterDemo } from "./SyncedFilterDemo";
+import { useScrollToTop } from "./useScrollToTop";
 import {
   DesignPage,
   DesignHero,
@@ -22,7 +23,9 @@ const liveChapters = [
   { at: 46, title: "Review before applying" },
 ];
 
-const VisualDesign = () => (
+const VisualDesign = () => {
+  useScrollToTop();
+  return (
   <DesignPage>
     <DesignHero>
       <Link to="/">David Cate</Link>
@@ -108,6 +111,7 @@ const VisualDesign = () => (
       </Work>
 
       <footer>
+        <Link to="/work">Work by skill</Link>
         <Link to="/portfolio">All projects</Link>
         <Link to="/resume">Resume</Link>
         <a href="https://www.linkedin.com/in/david-cate-73363b84/" target="_blank" rel="noopener noreferrer">
@@ -116,6 +120,7 @@ const VisualDesign = () => (
       </footer>
     </DesignSheet>
   </DesignPage>
-);
+  );
+};
 
 export { VisualDesign };

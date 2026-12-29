@@ -1,0 +1,246 @@
+import styled from "styled-components";
+import { INK, SOFT, RULE, DEPT, serif, sans } from "./palette";
+
+const GOOD = "#1d6b3a";
+const BAD = "#a11212";
+
+/* /work index */
+
+export const SkillList = styled.ul`
+  && {
+    list-style: none;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 0.5rem 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid ${RULE};
+  }
+  && li + li {
+    margin-top: 0;
+  }
+  li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  h2 {
+    margin: 0;
+    font-family: ${serif};
+    font-size: 1.75rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  a {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  p {
+    margin: 0.35rem 0 0;
+  }
+
+  @media (max-width: 710px) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+`;
+
+/* Demo pieces shared by the /work pages */
+
+export const DemoBody = styled.div`
+  padding: 1.25rem;
+
+  h3 {
+    margin: 0 0 1rem;
+    font-family: ${sans};
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+`;
+
+export const DemoButton = styled.button`
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0 1.1rem;
+  border: 1px solid ${INK};
+  border-radius: 4px;
+  background: ${INK};
+  color: #fff;
+  font: 400 1rem ${sans};
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #000;
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+`;
+
+export const CheckRow = styled.label`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: ${INK};
+  }
+`;
+
+export const PlanRow = styled.div`
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  height: 3rem;
+  font-size: 1rem;
+
+  > div {
+    position: relative;
+    height: 2rem;
+    background: #f1f2f4;
+  }
+`;
+
+export const PlanBar = styled.span`
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: ${(p) => DEPT[p.dept]};
+  transition: left 0.25s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+`;
+
+export const LoadGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-auto-rows: 2rem;
+  gap: 2px;
+
+  @media (max-width: 710px) {
+    /* Four columns keep the percentages readable on a phone. */
+    grid-template-columns: repeat(4, 1fr);
+    > :nth-child(n + 25) {
+      display: none;
+    }
+  }
+`;
+
+export const CompareTable = styled.table`
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+
+  th {
+    padding: 0 0.75rem 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 400;
+    color: ${SOFT};
+    vertical-align: bottom;
+  }
+  td {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-top: 1px solid ${RULE};
+    font-size: 1.375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 710px) {
+    td {
+      font-size: 1.125rem;
+    }
+  }
+`;
+
+export const RunList = styled.ol`
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    place-items: center;
+    height: 3rem;
+    border: 1px solid ${GOOD};
+    border-radius: 3px;
+    color: ${GOOD};
+    font-size: 1rem;
+  }
+  li[data-right="false"] {
+    border-color: ${BAD};
+    background: ${BAD};
+    color: #fff;
+  }
+`;
+
+export const StageButton = styled.button`
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid ${SOFT};
+  border-radius: 4px;
+  background: #fff;
+  color: ${INK};
+  font: 400 1rem ${sans};
+  cursor: pointer;
+
+  &:hover {
+    border-color: ${INK};
+    box-shadow: inset 0 0 0 1px ${INK};
+  }
+  &[aria-pressed="true"] {
+    border-color: ${INK};
+    background: ${INK};
+    color: #fff;
+  }
+`;
+
+export const StageList = styled.ol`
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid ${RULE};
+    font-size: 1.0625rem;
+  }
+  strong {
+    font-weight: 600;
+    color: ${GOOD};
+  }
+  li[data-result="Failed"] strong {
+    color: ${BAD};
+  }
+  li[data-result="Not run"] {
+    color: ${SOFT};
+  }
+  li[data-result="Not run"] strong {
+    font-weight: 400;
+    color: ${SOFT};
+  }
+`;

@@ -17,8 +17,24 @@ import {
   ControlPanelWrapper,
   TiltWrapperShell,
 } from "./styles";
-import { Card, Button, Resume, ControlPanel, TiltWrapper, Portfolio, VisualDesign } from "./components";
+import {
+  Card,
+  Button,
+  Resume,
+  ControlPanel,
+  TiltWrapper,
+  Portfolio,
+  VisualDesign,
+  WorkIndex,
+  ComponentLibrary,
+  TimelineFiltering,
+  CapacityGrid,
+  Mentoring,
+  CompareScenarios,
+  ReleaseChecks,
+} from "./components";
 import { findPortfolioItem } from "./data/portfolioItems";
+import { findWorkPage } from "./data/workPages";
 import { AnimatePresence } from "framer-motion";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 
@@ -29,6 +45,9 @@ const SITE_TITLE = "David Cate";
 const titleForPath = (pathname) => {
   if (pathname === "/resume") return `Resume · ${SITE_TITLE}`;
   if (pathname === "/visual-design") return `Visual design · ${SITE_TITLE}`;
+  if (pathname === "/work") return `Work by skill · ${SITE_TITLE}`;
+  const workPage = findWorkPage(pathname);
+  if (workPage) return `${workPage.title} · ${SITE_TITLE}`;
   if (pathname === "/portfolio") return `Portfolio · ${SITE_TITLE}`;
   const match = pathname.match(/^\/portfolio\/([^/]+)$/);
   if (match) {
@@ -41,6 +60,7 @@ const titleForPath = (pathname) => {
 // Where Escape goes from the current path: one level up.
 const parentPath = (pathname) => {
   if (/^\/portfolio\/[^/]+$/.test(pathname)) return "/portfolio";
+  if (/^\/work\/[^/]+$/.test(pathname)) return "/work";
   if (pathname !== "/") return "/";
   return null;
 };
@@ -210,6 +230,13 @@ const App = () => {
             }
           />
           <Route path="/visual-design" element={<VisualDesign />} />
+          <Route path="/work" element={<WorkIndex />} />
+          <Route path="/work/component-library" element={<ComponentLibrary />} />
+          <Route path="/work/timeline-filtering" element={<TimelineFiltering />} />
+          <Route path="/work/capacity-grid" element={<CapacityGrid />} />
+          <Route path="/work/mentoring" element={<Mentoring />} />
+          <Route path="/work/compare-scenarios" element={<CompareScenarios />} />
+          <Route path="/work/release-checks" element={<ReleaseChecks />} />
           <Route path="*" element={<Navigate to="/" replace />} />
           <Route
             path="/"

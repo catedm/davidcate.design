@@ -2,7 +2,7 @@ import styled, { keyframes } from "styled-components";
 import { INK, HEADER, DEPT, sans } from "./palette";
 
 // The dark /work index: a row per project, picture on the left, words on the right.
-const QUIET = "#c3c7cc"; // secondary text
+const QUIET = "#cdd1d5"; // secondary text
 const RAISED = "#222426"; // the nav
 const TONES = {
   oxblood: "#5c0c0c", // the site's wave background

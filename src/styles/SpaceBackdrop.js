@@ -13,63 +13,72 @@ export const Backdrop = styled.div`
   }
 `;
 
-// Each glow follows its own loop, with a different length, so the overlaps
-// keep changing. Offsets are from the glow's own center.
-const loop = (a, b, c) => keyframes`
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  25% { transform: translate3d(${a}, 0) scale(1.15); }
-  50% { transform: translate3d(${b}, 0) scale(0.9); }
-  75% { transform: translate3d(${c}, 0) scale(1.08); }
-`;
+// A closed curve with no stops, drawn as many short straight steps. Offsets are
+// from the glow's own center; turns and phases differ so the overlaps keep changing.
+const STEPS = 32;
+const loop = ({ across, down, turns: [tx, ty], phase }) =>
+  keyframes`
+    ${Array.from({ length: STEPS + 1 }, (_, i) => {
+      const t = (i / STEPS) * 2 * Math.PI;
+      const x = (across * Math.sin(tx * t + phase)).toFixed(2);
+      const y = (down * Math.cos(ty * t + phase)).toFixed(2);
+      const scale = (1 + 0.15 * Math.sin(t + phase)).toFixed(3);
+      return `${(i / STEPS) * 100}% { transform: translate3d(${x}vw, ${y}vh, 0) scale(${scale}); }`;
+    }).join("\n")}
+  `;
 
 const GLOWS = {
   violet: {
-    color: "78, 44, 160",
-    at: "18%, 12%",
-    motion: loop("26vw, 14vh", "44vw, 48vh", "8vw, 40vh"),
-    time: 34,
+    color: "98, 52, 210",
+    at: ["38%", "40%"],
+    rest: "-20vw, -28vh",
+    motion: loop({ across: 36, down: 34, turns: [1, 1], phase: 0.4 }),
+    time: 20,
   },
   blue: {
-    color: "24, 70, 150",
-    at: "82%, 30%",
-    motion: loop("-22vw, 30vh", "-50vw, 16vh", "-26vw, -18vh"),
-    time: 28,
+    color: "24, 92, 200",
+    at: ["62%", "45%"],
+    rest: "24vw, -10vh",
+    motion: loop({ across: 38, down: 38, turns: [1, 2], phase: 2.6 }),
+    time: 27,
   },
   red: {
-    color: "122, 20, 38", // the site's oxblood, a little brighter
-    at: "70%, 92%",
-    motion: loop("-30vw, -12vh", "-46vw, -44vh", "-6vw, -40vh"),
-    time: 40,
+    color: "168, 26, 50", // the site's oxblood, brighter
+    at: ["55%", "60%"],
+    rest: "18vw, 36vh",
+    motion: loop({ across: 42, down: 34, turns: [1, 1], phase: 3.9 }),
+    time: 24,
   },
   teal: {
-    color: "14, 88, 92",
-    at: "10%, 88%",
-    motion: loop("24vw, -24vh", "56vw, -10vh", "36vw, 8vh"),
-    time: 46,
+    color: "14, 120, 124",
+    at: ["45%", "60%"],
+    rest: "-36vw, 30vh",
+    motion: loop({ across: 40, down: 36, turns: [2, 1], phase: 5.2 }),
+    time: 36,
   },
 };
 
 export const Glow = styled.div`
   ${({ tone }) => {
-    const { color, at, motion, time } = GLOWS[tone];
-    const [left, top] = at.split(", ");
+    const { color, at, rest, motion, time } = GLOWS[tone];
     return css`
-      left: ${left};
-      top: ${top};
+      left: ${at[0]};
+      top: ${at[1]};
       background: radial-gradient(
         circle closest-side,
-        rgba(${color}, 0.36),
-        rgba(${color}, 0.2) 35%,
-        rgba(${color}, 0.06) 70%,
+        rgba(${color}, 0.43),
+        rgba(${color}, 0.24) 35%,
+        rgba(${color}, 0.07) 70%,
         rgba(${color}, 0)
       );
-      animation: ${motion} ${time}s ease-in-out infinite;
+      transform: translate(${rest}); /* where it sits without motion */
+      animation: ${motion} ${time}s linear infinite;
     `;
   }}
   position: absolute;
-  width: 100vmax;
-  height: 100vmax;
-  margin: -50vmax 0 0 -50vmax;
+  width: 70vmax;
+  height: 70vmax;
+  margin: -35vmax 0 0 -35vmax;
   mix-blend-mode: screen;
   will-change: transform;
 
@@ -78,6 +87,12 @@ export const Glow = styled.div`
   }
 `;
 
+const rise = keyframes`
+  to { transform: translate3d(0, -100vh, 0); }
+`;
+
+// One point whose shadows are the stars. They repeat a screen lower, so the
+// loop has no visible seam.
 export const Stars = styled.div`
   position: absolute;
   top: 0;
@@ -85,6 +100,11 @@ export const Stars = styled.div`
   width: 1.5px;
   height: 1.5px;
   border-radius: 50%;
+  animation: ${rise} ${({ time }) => time}s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 `;
 
 // Fine noise, which keeps the dark gradients from showing bands.

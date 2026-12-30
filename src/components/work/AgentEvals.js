@@ -123,6 +123,10 @@ const AgentEvals = () => (
       run. I built a way to run them locally, so we could try a change on a single scenario and see the
       result in minutes.
     </p>
+    <p>
+      The changes weren’t only to prompts. They included the MCP tools the agent calls to get data, and
+      the skill files that tell it how to do a job.
+    </p>
 
     <h2>The goal wasn’t to pass the tests</h2>
     <p>

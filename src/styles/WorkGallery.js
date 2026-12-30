@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import { INK, HEADER, DEPT, sans } from "./palette";
 
 // The dark /work index: a row per project, picture on the left, words on the right.
@@ -10,7 +10,6 @@ const TONES = {
   plum: "#54203c",
   teal: "#0f4d45",
   navy: "#1d3169",
-  umber: "#5e3312",
   ink: INK,
 };
 const STACK = "@media (max-width: 960px)";
@@ -268,6 +267,10 @@ export const Stage = styled.div`
   border-radius: 16px;
   background: ${(p) => TONES[p.tone]};
 
+  @media (max-width: 600px) {
+    aspect-ratio: ${(p) => (p.shape === "steps" ? "1 / 1" : "16 / 10")};
+  }
+
   video {
     position: absolute;
     top: 8%;
@@ -343,53 +346,122 @@ export const RunSheet = styled.ol`
   }
 `;
 
-export const EvalSheet = styled.ol`
+const PASSED = DEPT.Product;
+const FAILED = "#ff8276";
+
+export const EvalSheet = styled.div`
   position: absolute;
-  inset: 0 8% 12%;
+  inset: 7% 7% 7%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+
+  ol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.2;
+  }
+  li div {
+    display: flex;
+    gap: clamp(3px, 0.4vw, 6px);
+  }
+  i {
+    flex: none;
+    box-sizing: border-box;
+    width: clamp(20px, 2.1vw, 28px);
+    aspect-ratio: 1;
+    border: 2px solid #55595e;
+    border-radius: 5px;
+    color: ${INK};
+    transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+  }
+  i[data-right="true"] {
+    border-color: ${PASSED};
+    background: ${PASSED};
+  }
+  i[data-right="false"] {
+    border-color: ${FAILED};
+    background: ${FAILED};
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+`;
+
+const changeIn = keyframes`
+  from { opacity: 0; transform: translateY(8px); }
+`;
+
+export const EvalChange = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(0.75rem, 2vw, 1.6rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 0.3rem;
+  box-sizing: border-box;
+  height: 6.25rem;
+  margin-right: 3.25rem; /* clear of the pause button */
+  padding: 0 1rem;
+  border-radius: 8px;
+  background: ${HEADER};
+  font-size: 1rem;
+  line-height: 1.3;
+  animation: ${changeIn} 0.25s ease-out;
 
-  li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 1rem;
-    align-items: center;
-    font-size: clamp(1rem, 1.6vw, 1.25rem);
-    line-height: 1.25;
-  }
-  div {
+  strong {
     display: flex;
-    gap: clamp(3px, 0.5vw, 6px);
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-weight: 600;
   }
-  i {
-    box-sizing: border-box;
-    width: clamp(18px, 2.4vw, 32px);
-    aspect-ratio: 1;
-    border-radius: 4px;
-    background: ${DEPT.Product};
+  small {
+    font-size: 0.875rem;
+    font-weight: 400;
+    white-space: nowrap;
+    color: ${QUIET};
   }
-  i[data-right="false"] {
-    border: 2px solid #ffb3a8;
-    background: none;
+  del,
+  ins {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    text-decoration: none;
   }
-  & + p {
-    position: absolute;
-    left: 8%;
-    bottom: 7%;
-    margin: 0;
-    font-size: 1rem;
-    color: #f0d9c8;
+  del {
+    color: ${FAILED};
+  }
+  ins {
+    color: ${PASSED};
   }
 
   @media (max-width: 600px) {
-    li:last-child {
-      display: none; /* four don't fit above the caption */
+    padding: 0 0.75rem;
+    strong {
+      gap: 0.5rem;
+      font-size: 0.875rem;
     }
+    small {
+      font-size: 0.75rem;
+    }
+    del,
+    ins {
+      font-size: 0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 `;
 

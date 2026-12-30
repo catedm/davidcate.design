@@ -1,53 +1,8 @@
 import styled from "styled-components";
-import { INK, SOFT, RULE, DEPT, serif, sans } from "./palette";
+import { INK, SOFT, RULE, DEPT, sans } from "./palette";
 
 const GOOD = "#1d6b3a";
 const BAD = "#a11212";
-
-/* /work index */
-
-export const SkillList = styled.ul`
-  && {
-    list-style: none;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-  }
-  li {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 0.5rem 2rem;
-    padding: 2rem 0;
-    border-top: 1px solid ${RULE};
-  }
-  && li + li {
-    margin-top: 0;
-  }
-  li:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-  h2 {
-    margin: 0;
-    font-family: ${serif};
-    font-size: 1.75rem;
-    line-height: 1.25;
-    text-wrap: balance;
-  }
-  a {
-    font-size: 1.25rem;
-    font-weight: 600;
-  }
-  p {
-    margin: 0.35rem 0 0;
-  }
-
-  @media (max-width: 710px) {
-    li {
-      grid-template-columns: 1fr;
-    }
-  }
-`;
 
 /* Two figures side by side */
 
@@ -244,5 +199,33 @@ export const StageList = styled.ol`
   li[data-result="Not run"] strong {
     font-weight: 400;
     color: ${SOFT};
+  }
+`;
+
+export const ColumnList = styled.ul`
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+
+  li {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid ${RULE};
+    background: #f1f2f4;
+    font-size: 1rem;
+  }
+  li[data-needed="true"] {
+    border-color: ${GOOD};
+    background: #fff;
+    color: ${GOOD};
+    font-weight: 600;
+  }
+  li[data-missing="true"] {
+    border: 1px dashed ${BAD};
+    background: #fff;
+    color: ${BAD};
+    font-weight: 600;
   }
 `;

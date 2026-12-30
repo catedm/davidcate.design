@@ -28,6 +28,7 @@ import {
   WorkIndex,
   ComponentLibrary,
   TimelineFiltering,
+  AgentEvals,
   CapacityGrid,
   Mentoring,
   CompareScenarios,
@@ -45,7 +46,7 @@ const SITE_TITLE = "David Cate";
 const titleForPath = (pathname) => {
   if (pathname === "/resume") return `Resume · ${SITE_TITLE}`;
   if (pathname === "/visual-design") return `Visual design · ${SITE_TITLE}`;
-  if (pathname === "/work") return `Work by skill · ${SITE_TITLE}`;
+  if (pathname === "/work") return `Selected work · ${SITE_TITLE}`;
   const workPage = findWorkPage(pathname);
   if (workPage) return `${workPage.title} · ${SITE_TITLE}`;
   if (pathname === "/portfolio") return `Portfolio · ${SITE_TITLE}`;
@@ -233,6 +234,7 @@ const App = () => {
           <Route path="/work" element={<WorkIndex />} />
           <Route path="/work/component-library" element={<ComponentLibrary />} />
           <Route path="/work/timeline-filtering" element={<TimelineFiltering />} />
+          <Route path="/work/agent-evals" element={<AgentEvals />} />
           <Route path="/work/capacity-grid" element={<CapacityGrid />} />
           <Route path="/work/mentoring" element={<Mentoring />} />
           <Route path="/work/compare-scenarios" element={<CompareScenarios />} />

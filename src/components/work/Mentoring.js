@@ -1,44 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
+import { Link } from "react-router-dom";
 import { WorkPage } from "./WorkPage";
-import { ModeToggle } from "./ModeToggle";
-import { DemoFrame, DemoBody, DemoStatus, RunList } from "../../styles";
-
-// Sample results, invented for this demo.
-const RESULTS = [true, false, true, false, false];
-
-const RunsDemo = () => {
-  const [runs, setRuns] = useState("one");
-  const results = runs === "one" ? RESULTS.slice(0, 1) : RESULTS;
-  return (
-    <DemoFrame>
-      <ModeToggle
-        name="runs"
-        legend="How many times to ask"
-        value={runs}
-        onChange={setRuns}
-        options={[
-          { value: "one", label: "Ask once" },
-          { value: "five", label: "Ask five times" },
-        ]}
-      />
-      <DemoBody>
-        <h3>“Who is over capacity next month?”</h3>
-        <RunList>
-          {results.map((right, i) => (
-            <li key={i} data-right={right}>
-              {right ? "Right" : "Wrong"}
-            </li>
-          ))}
-        </RunList>
-      </DemoBody>
-      <DemoStatus role="status">
-        {runs === "one"
-          ? "One right answer looks like a pass."
-          : "Two right out of five. The agent isn’t ready, and one try would have hidden it."}
-      </DemoStatus>
-    </DemoFrame>
-  );
-};
 
 const Mentoring = () => (
   <WorkPage
@@ -52,12 +14,9 @@ const Mentoring = () => (
       lines.
     </p>
     <p>
-      Evals only ran in the CI pipeline, so every change meant a long wait. I built a way to run them
-      locally in minutes, then trained five engineers on the whole workflow so it didn’t depend on me.
-      An agent can answer the same question differently each time, so a single pass isn’t enough.
+      Once the work was in good shape, I trained five engineers on the whole workflow so it didn’t depend
+      on me. <Link to="/work/agent-evals">Read about the evals</Link>.
     </p>
-    <RunsDemo />
-    <p className="note">An illustration with made-up results.</p>
 
     <h2>Code review across teams</h2>
     <p>

@@ -2,10 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ClipPlayer } from "./ClipPlayer";
 import { SyncedFilterDemo } from "./SyncedFilterDemo";
+import { CaseHero } from "./work/CaseHero";
 import { useScrollToTop } from "./useScrollToTop";
 import {
   DesignPage,
-  DesignHero,
   DesignSheet,
   Work,
   Media,
@@ -27,16 +27,12 @@ const VisualDesign = () => {
   useScrollToTop();
   return (
   <DesignPage>
-    <DesignHero>
-      <Link to="/">David Cate</Link>
-      <h1>Scenario Planning</h1>
-      <p>
-        Smartsheet’s tool for testing a plan before committing to it. I led frontend development,
-        including the filters that work across its Timeline and Capacity views. I also led the
-        Compare scenarios view, where people examine the differences between scenarios before they
-        commit to one.
-      </p>
-    </DesignHero>
+    <CaseHero title="Scenario Planning">
+      Smartsheet’s tool for testing a plan before committing to it. I led frontend development,
+      including the filters that work across its Timeline and Capacity views. I also led the
+      Compare scenarios view, where people examine the differences between scenarios before they
+      commit to one.
+    </CaseHero>
 
     <DesignSheet>
       <Work>
@@ -111,7 +107,7 @@ const VisualDesign = () => {
       </Work>
 
       <footer>
-        <Link to="/work">Work by skill</Link>
+        <Link to="/work">Selected work</Link>
         <Link to="/portfolio">All projects</Link>
         <Link to="/resume">Resume</Link>
         <a href="https://www.linkedin.com/in/david-cate-73363b84/" target="_blank" rel="noopener noreferrer">

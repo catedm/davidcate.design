@@ -1,13 +1,17 @@
 import styled from "styled-components";
-import { INK, HEADER, SOFT, RULE, OXBLOOD, DEPT, serif, sans } from "./palette";
+import { INK, SOFT, RULE, OXBLOOD, DEPT, sans } from "./palette";
 
 export const DesignPage = styled.main`
   width: 100%;
   align-self: stretch;
-  background: ${HEADER}; /* shows behind the header; the sheet below is white */
+  position: relative;
+  isolation: isolate; /* keeps the moving backdrop just behind the page */
   font-family: ${sans};
   color: ${INK};
 
+  h3 {
+    font-family: ${sans}; /* over the site-wide heading font */
+  }
   a:focus-visible,
   video:focus-visible,
   button:focus-visible {
@@ -17,6 +21,7 @@ export const DesignPage = styled.main`
 `;
 
 export const DesignHero = styled.header`
+  position: relative;
   max-width: 1184px;
   box-sizing: border-box;
   margin: 0 auto;
@@ -34,27 +39,32 @@ export const DesignHero = styled.header`
   h1 {
     border: 0;
     margin: 5rem 0 1.5rem;
-    font-family: ${serif};
-    font-weight: 400;
-    font-size: clamp(2.75rem, 7vw, 5.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-family: ${sans};
+    font-weight: 500;
+    font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   p {
     max-width: 52ch;
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.375rem;
     line-height: 1.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      display: none; /* nothing is moving */
+    }
   }
 
   @media (max-width: 710px) {
-    padding: 1.5rem 1.25rem 3rem;
+    padding: 1.5rem 1.25rem 5rem;
     h1 {
       margin-top: 3rem;
     }
     p {
-      font-size: 1.125rem;
+      font-size: 1.25rem;
     }
   }
 `;
@@ -91,15 +101,17 @@ export const Work = styled.section`
   h2 {
     margin: 4rem 0 0.75rem;
     font-style: normal;
-    font-family: ${serif};
-    font-weight: 400;
-    font-size: 2.25rem;
-    line-height: 1.2;
+    font-family: ${sans};
+    font-weight: 500;
+    font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
   p {
     max-width: 62ch;
     margin: 0 0 1.5rem;
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     line-height: 1.6;
   }
   > figure + p {
@@ -110,7 +122,7 @@ export const Work = styled.section`
   }
   > h3 {
     margin: 3rem 0 0.75rem;
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     font-weight: 600;
     line-height: 1.3;
   }
@@ -118,7 +130,7 @@ export const Work = styled.section`
     max-width: 62ch;
     margin: 0 0 2rem;
     padding-left: 1.25rem;
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     line-height: 1.6;
   }
   > ul li + li {
@@ -126,7 +138,7 @@ export const Work = styled.section`
   }
   p.note {
     margin: 0.75rem 0 3rem;
-    font-size: 1rem;
+    font-size: 1.125rem;
     color: ${SOFT};
   }
 
@@ -152,7 +164,7 @@ export const Media = styled.figure`
   }
   figcaption {
     margin-top: 0.75rem;
-    font-size: 1rem;
+    font-size: 1.125rem;
     line-height: 1.5;
     color: ${SOFT};
   }

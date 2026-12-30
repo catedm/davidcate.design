@@ -9,3 +9,5 @@ export * from './Portfolio'
 
 export * from './VisualDesign'
 export * from './WorkPages'
+export * from './WorkGallery'
+export * from './SpaceBackdrop'

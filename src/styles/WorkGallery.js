@@ -324,46 +324,9 @@ export const ClipToggle = styled.button`
   }
 `;
 
-export const RunSheet = styled.ol`
-  position: absolute;
-  inset: 0 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding: clamp(0.5rem, 1.4vw, 1.1rem) 0;
-    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
-    line-height: 1.2;
-  }
-  li + li {
-    border-top: 1px solid #4a4e52;
-  }
-  strong {
-    font-weight: 400;
-    color: ${DEPT.Product};
-  }
-  small {
-    display: block;
-    margin-top: 0.35rem;
-    font-size: 1.125rem;
-    color: ${QUIET};
-  }
-  li[data-result="Failed"] strong {
-    font-weight: 600;
-    color: #ff9d94;
-  }
-`;
-
 const PASSED = DEPT.Product;
 const FAILED = "#ff8276";
+const BULB = "#ffd98a"; // a merge request on its way
 
 export const EvalSheet = styled.div`
   position: absolute;
@@ -480,6 +443,98 @@ export const EvalChange = styled.div`
   }
   @media (prefers-reduced-motion: reduce) {
     animation: none;
+  }
+`;
+
+export const FlowChart = styled.div`
+  position: absolute;
+  inset: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  svg.tall {
+    display: none;
+  }
+  @media (max-width: 600px) {
+    svg.wide {
+      display: none;
+    }
+    svg.tall {
+      display: block;
+    }
+  }
+
+  text {
+    fill: #fff;
+    dominant-baseline: central;
+  }
+  .line {
+    fill: none;
+    stroke: #6b7076;
+    stroke-width: 2;
+  }
+  .box {
+    fill: ${HEADER};
+    stroke: #6b7076;
+    stroke-width: 2;
+  }
+  .bulb {
+    fill: ${BULB};
+  }
+  .mark {
+    fill: none;
+    stroke: ${INK};
+    stroke-width: 3;
+  }
+  [data-state="running"] .box {
+    stroke: ${BULB};
+  }
+  [data-state="passed"] {
+    .box {
+      fill: ${PASSED};
+      stroke: ${PASSED};
+    }
+    .line {
+      stroke: ${PASSED};
+    }
+    text {
+      fill: ${INK};
+    }
+  }
+  [data-state="failed"] {
+    .box {
+      fill: ${FAILED};
+      stroke: ${FAILED};
+    }
+    .line {
+      stroke: ${FAILED};
+    }
+    text {
+      fill: ${INK};
+    }
+  }
+  .smoke text,
+  .title {
+    font-weight: 600;
+  }
+  .alert {
+    rect {
+      fill: ${FAILED};
+      stroke: ${INK}; /* an edge while it grows out of the failed check */
+      stroke-width: 3;
+    }
+    text {
+      fill: ${INK};
+    }
+    path {
+      fill: none;
+      stroke: ${INK};
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
   }
 `;
 

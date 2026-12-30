@@ -1,7 +1,8 @@
 import React from "react";
 import { PreviewClip } from "./PreviewClip";
 import { EvalStage } from "./EvalStage";
-import { Stage, RunSheet, ReviewField } from "../../styles";
+import { ReleaseStage } from "./ReleaseStage";
+import { Stage, ReviewField } from "../../styles";
 import scenarioClip from "../../assets/scenario-planning-preview.mp4";
 import scenarioPoster from "../../assets/scenario-planning-preview-poster.webp";
 import gridClip from "../../assets/capacity-grid-before-after.mp4";
@@ -16,29 +17,6 @@ import libraryPoster from "../../assets/component-library-preview-poster.webp";
 const clipStage = (tone, clip) => () => (
   <Stage tone={tone}>
     <PreviewClip {...clip} />
-  </Stage>
-);
-
-const RUN = [
-  { step: "Sign in", result: "Passed" },
-  { step: "Create a plan", result: "Passed" },
-  { step: "Wait for setup", result: "Passed" },
-  { step: "Check the page", result: "Failed", note: "A toolbar button is missing" },
-];
-
-const ReleaseStage = () => (
-  <Stage tone="ink">
-    <RunSheet>
-      {RUN.map(({ step, result, note }) => (
-        <li key={step} data-result={result}>
-          <span>
-            {step}
-            {note && <small>{note}</small>}
-          </span>
-          <strong>{result}</strong>
-        </li>
-      ))}
-    </RunSheet>
   </Stage>
 );
 

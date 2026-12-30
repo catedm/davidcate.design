@@ -552,7 +552,7 @@ export const ControlPanel = ({ currentEffect, vantaEffect, onUpdate }) => {
       }}
     >
       <h3 id="control-panel-heading">{currentEffect} Controls</h3>
-      {renderControls()}
+      <React.Fragment key={currentEffect}>{renderControls()}</React.Fragment>
       {supportsColor && (
         <ColorPickerWrapper id="color-picker-wrapper">
           <Label id="color-picker-label">Color</Label>

@@ -3,6 +3,7 @@ import styled from "styled-components";
 const getStyles = currentEffect => {
   // eslint-disable-next-line default-case
   switch (currentEffect) {
+    case "Space":
     case "NET":
       return `
         border: 2px solid #FFF;

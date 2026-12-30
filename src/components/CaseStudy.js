@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
+import { SpaceBackdrop } from "./work/SpaceBackdrop";
+import { useBackdrop, useCoverBackdrop } from "./work/backdropState";
 import { CloseButton, TagRow, Tag } from "../styles/Portfolio";
 
-const BG = "#161616";
 const BORDER = "rgba(255,255,255,0.08)";
 
 const Eyebrow = ({ children }) => (
@@ -11,7 +12,7 @@ const Eyebrow = ({ children }) => (
     fontWeight: 600,
     letterSpacing: "0.13em",
     textTransform: "uppercase",
-    color: "rgba(255,255,255,0.3)",
+    color: "rgba(255,255,255,0.8)",
     margin: "0 0 0.75rem",
   }}>
     {children}
@@ -30,6 +31,10 @@ const CaseStudy = ({ item, onClose }) => {
   const problemText = item.caseStudyData?.problemText ?? "";
   const outcome     = item.caseStudyData?.outcome     ?? [];
 
+  // This covers the whole page, so it brings its own backdrop and rests the other.
+  const { still } = useBackdrop();
+  useCoverBackdrop(true);
+
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -43,7 +48,6 @@ const CaseStudy = ({ item, onClose }) => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.22, ease: "easeOut" }}
       style={{
-        background: BG,
         overflow: "hidden",
         display: "grid",
         gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.6fr)",
@@ -57,13 +61,14 @@ const CaseStudy = ({ item, onClose }) => {
       }}
       className="case-study-grid"
     >
+      <SpaceBackdrop paused={still} />
+
       {/* ── Left column ── */}
       <div className="case-study-left-col" style={{ display: "flex", flexDirection: "column", borderRight: `1px solid ${BORDER}`, overflow: "hidden" }}>
 
         {/* Hero image */}
         <div style={{
           flex: "0 0 52%",
-          backgroundColor: BG,
           borderBottom: `1px solid ${BORDER}`,
           overflow: "hidden",
           display: "flex",
@@ -100,7 +105,7 @@ const CaseStudy = ({ item, onClose }) => {
                 justifyContent: "center",
               }}
             >
-              <p style={{ margin: "0 0 0.4rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(255,255,255,0.28)" }}>
+              <p style={{ margin: "0 0 0.4rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(255,255,255,0.8)" }}>
                 {label}
               </p>
               <p style={{ margin: 0, fontSize: "1.25rem", fontWeight: 500, color: "#f5f5f7" }}>
@@ -129,7 +134,7 @@ const CaseStudy = ({ item, onClose }) => {
           <h2 style={{ margin: "0 0 0.5rem", fontSize: "clamp(2rem, 3.2vw, 2.75rem)", fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.15, color: "#f5f5f7" }}>
             {item.title}
           </h2>
-          <p style={{ margin: "0 0 1.1rem", fontSize: "1.1rem", color: "rgba(255,255,255,0.42)", lineHeight: 1.6 }}>
+          <p style={{ margin: "0 0 1.1rem", fontSize: "1.1rem", color: "rgba(255,255,255,0.8)", lineHeight: 1.6 }}>
             {item.subtitle}
           </p>
           <TagRow>
@@ -142,11 +147,11 @@ const CaseStudy = ({ item, onClose }) => {
           <div style={{ marginBottom: "1.75rem" }}>
             <Eyebrow>The Problem</Eyebrow>
             {problemText && (
-              <p style={{ margin: "0 0 0.85rem", fontSize: "1.15rem", lineHeight: 1.8, color: "rgba(255,255,255,0.55)" }}>
+              <p style={{ margin: "0 0 0.85rem", fontSize: "1.15rem", lineHeight: 1.8, color: "rgba(255,255,255,0.88)" }}>
                 {problemText}
               </p>
             )}
-            <p style={{ margin: 0, fontSize: "1.15rem", lineHeight: 1.8, color: "rgba(255,255,255,0.42)" }}>
+            <p style={{ margin: 0, fontSize: "1.15rem", lineHeight: 1.8, color: "rgba(255,255,255,0.8)" }}>
               {item.description}
             </p>
           </div>
@@ -172,10 +177,10 @@ const CaseStudy = ({ item, onClose }) => {
                     borderBottom: i < constraints.length - 1 ? `1px solid ${BORDER}` : undefined,
                   }}
                 >
-                  <p style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: "rgba(255,255,255,0.65)", lineHeight: 1.5 }}>
+                  <p style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: "rgba(255,255,255,0.95)", lineHeight: 1.5 }}>
                     {title}
                   </p>
-                  <p style={{ margin: 0, fontSize: "1.05rem", lineHeight: 1.65, color: "rgba(255,255,255,0.42)" }}>
+                  <p style={{ margin: 0, fontSize: "1.05rem", lineHeight: 1.65, color: "rgba(255,255,255,0.8)" }}>
                     {desc}
                   </p>
                 </div>
@@ -202,7 +207,7 @@ const CaseStudy = ({ item, onClose }) => {
                   <p style={{ margin: "0 0 0.35rem", fontSize: "1.05rem", fontWeight: 600, color: "#f5f5f7" }}>
                     {title}
                   </p>
-                  <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.7, color: "rgba(255,255,255,0.42)" }}>
+                  <p style={{ margin: 0, fontSize: "1rem", lineHeight: 1.7, color: "rgba(255,255,255,0.8)" }}>
                     {desc}
                   </p>
                 </div>
@@ -218,10 +223,10 @@ const CaseStudy = ({ item, onClose }) => {
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               {outcome.map(([title, desc], i) => (
                 <div key={i} style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: "0.75rem", alignItems: "start" }}>
-                  <p style={{ margin: 0, fontSize: "1.05rem", fontWeight: 600, color: "rgba(255,255,255,0.7)", lineHeight: 1.5, paddingTop: 1 }}>
+                  <p style={{ margin: 0, fontSize: "1.05rem", fontWeight: 600, color: "rgba(255,255,255,0.95)", lineHeight: 1.5, paddingTop: 1 }}>
                     {title}
                   </p>
-                  <p style={{ margin: 0, fontSize: "1.05rem", lineHeight: 1.7, color: "rgba(255,255,255,0.45)" }}>
+                  <p style={{ margin: 0, fontSize: "1.05rem", lineHeight: 1.7, color: "rgba(255,255,255,0.8)" }}>
                     {desc}
                   </p>
                 </div>
@@ -234,7 +239,7 @@ const CaseStudy = ({ item, onClose }) => {
           {takeaway && (
           <div style={{ padding: "1.25rem 1.5rem", borderRadius: "0.75rem", background: "rgba(255,255,255,0.04)", border: `1px solid rgba(255,255,255,0.14)` }}>
             <Eyebrow>Takeaway</Eyebrow>
-            <p style={{ margin: 0, fontSize: "1.2rem", lineHeight: 1.8, color: "rgba(255,255,255,0.75)", fontWeight: 500 }}>
+            <p style={{ margin: 0, fontSize: "1.2rem", lineHeight: 1.8, color: "rgba(255,255,255,0.95)", fontWeight: 500 }}>
               {takeaway}
             </p>
           </div>

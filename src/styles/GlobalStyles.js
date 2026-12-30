@@ -2,7 +2,7 @@ import { createGlobalStyle } from "styled-components";
 
 export const GlobalStyles = createGlobalStyle`
     body {
-        background: #222426;
+        background: #07080c; /* the space backdrop, before it draws */
         margin: 0;
         font-family: 'Rubik', sans-serif;
         -webkit-font-smoothing: antialiased;

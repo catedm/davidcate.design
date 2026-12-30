@@ -3,6 +3,19 @@ import styled from "styled-components";
 const getStyles = currentEffect => {
   // eslint-disable-next-line default-case
   switch (currentEffect) {
+    case "Space":
+      return `
+        background: transparent;
+        border: 2px solid #FFF;
+
+        &:hover {
+          background: #FFF;
+
+        span {
+          color: #07080C;
+          }
+        }
+      `;
     case "NET":
       return `
         background: transparent;
@@ -162,6 +175,9 @@ export const ButtonContainer = styled.div`
 
   @media (max-width: 710px) {
     width: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ${props => props.motionOnly && "display: none;"}
   }
 `;
 

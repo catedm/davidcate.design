@@ -16,6 +16,7 @@ import {
   ButtonGroup,
   ControlPanelWrapper,
   TiltWrapperShell,
+  PageToggle,
 } from "./styles";
 import {
   Card,
@@ -34,6 +35,9 @@ import {
   CompareScenarios,
   ReleaseChecks,
 } from "./components";
+import { SpaceBackdrop } from "./components/work/SpaceBackdrop";
+import { BackdropState, useBackdropState } from "./components/work/backdropState";
+import { PlayToggle } from "./components/work/onScreenPlay";
 import { findPortfolioItem } from "./data/portfolioItems";
 import { findWorkPage } from "./data/workPages";
 import { AnimatePresence } from "framer-motion";
@@ -41,6 +45,86 @@ import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-
 
 const LATEST_CASE_STUDY_ID = "scenario-planning-filters";
 const SITE_TITLE = "David Cate";
+
+const commonSettings = {
+  mouseControls: true,
+  touchControls: true,
+  minHeight: 200.0,
+  minWidth: 200.0,
+  scale: 1.0
+};
+// What "Switch it up" cycles through. Space, the first, is the backdrop of the
+// whole site; the rest are drawn by Vanta, on the home page only.
+const effects = [
+  { name: "Space" },
+  {
+    name: "Waves",
+    effect: Waves,
+    settings: {
+      ...commonSettings,
+      color: 0x460000
+    }
+  },
+  {
+    name: "NET",
+    effect: NET,
+    settings: {
+      ...commonSettings,
+      backgroundColor: 0x222426
+    }
+  },
+  {
+    name: "Halo",
+    effect: Halo,
+    settings: {
+      ...commonSettings,
+      backgroundColor: 0x222426
+    }
+  },
+  {
+    name: "Topology",
+    effect: TOPOLOGY,
+    settings: {
+      ...commonSettings,
+      color: 0x393939,
+      backgroundColor: 0xffffff
+    }
+  },
+  {
+    name: "DOTS",
+    effect: DOTS,
+    settings: {
+      ...commonSettings,
+      backgroundColor: 0x0d1f2d,
+      color: 0xfae1df,
+      color2: 0xffffff,
+      spacing: 18.0
+    }
+  },
+  {
+    name: "CELLS",
+    effect: CELLS,
+    settings: {
+      ...commonSettings,
+      color1: 0x105c5c,
+      color2: 0xffffff
+    }
+  },
+  {
+    name: "Birds",
+    effect: Birds,
+    settings: {
+      ...commonSettings
+    }
+  },
+  {
+    name: "Fog",
+    effect: Fog,
+    settings: {
+      ...commonSettings
+    }
+  }
+];
 
 // Browser-tab title for the current path.
 const titleForPath = (pathname) => {
@@ -69,8 +153,10 @@ const parentPath = (pathname) => {
 const App = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const [vantaEffect, setVantaEffect] = useState(null);
-  const [index, setIndex] = useState(1);
+  const backdrop = useBackdropState();
+  const { still, setStill, covered } = backdrop;
+  const [running, setRunning] = useState(null); // { of: effects entry, effect }
+  const [index, setIndex] = useState(0);
   const [showPanel, setShowPanel] = useState(false);
   const vantaRef = useRef(null);
   const flexRef = useRef(null);
@@ -93,104 +179,21 @@ const App = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [location.pathname, location.key, navigate]);
 
-  const commonSettings = {
-    mouseControls: true,
-    touchControls: true,
-    minHeight: 200.0,
-    minWidth: 200.0,
-    scale: 1.0
-  };
-  const vantaEffects = [
-    {
-      name: "Waves",
-      effect: Waves,
-      settings: {
-        ...commonSettings,
-        color: 0x460000
-      }
-    },
-    {
-      name: "NET",
-      effect: NET,
-      settings: {
-        ...commonSettings,
-        backgroundColor: 0x222426
-      }
-    },
-    {
-      name: "Halo",
-      effect: Halo,
-      settings: {
-        ...commonSettings,
-        backgroundColor: 0x222426
-      }
-    },
-    {
-      name: "Topology",
-      effect: TOPOLOGY,
-      settings: {
-        ...commonSettings,
-        color: 0x393939,
-        backgroundColor: 0xffffff
-      }
-    },
-    {
-      name: "DOTS",
-      effect: DOTS,
-      settings: {
-        ...commonSettings,
-        backgroundColor: 0x0d1f2d,
-        color: 0xfae1df,
-        color2: 0xffffff,
-        spacing: 18.0
-      }
-    },
-    {
-      name: "CELLS",
-      effect: CELLS,
-      settings: {
-        ...commonSettings,
-        color1: 0x105c5c,
-        color2: 0xffffff
-      }
-    },
-    {
-      name: "Birds",
-      effect: Birds,
-      settings: {
-        ...commonSettings
-      }
-    },
-    {
-      name: "Fog",
-      effect: Fog,
-      settings: {
-        ...commonSettings
-      }
-    }
-  ];
+  const isHome = location.pathname === "/";
+  const current = effects[index];
+  const showsSpace = !isHome || !current.effect;
+  // Null until the current effect is up, so its controls never read the last one.
+  const vantaEffect = running && running.of === current ? running.effect : null;
 
   useEffect(() => {
-    if (!vantaEffect) {
-      setVantaEffect(
-        vantaEffects[0].effect({
-          el: vantaRef.current,
-          ...vantaEffects[0].settings
-        })
-      );
-    }
-  }, [vantaEffects, vantaEffect]);
-
-  const changeEffect = vantaEffect => {
-    vantaEffect.destroy();
-    setVantaEffect(
-      vantaEffects[index].effect({
-        el: vantaRef.current,
-        ...vantaEffects[index].settings
-      })
-    );
-    setIndex((index + 1) % vantaEffects.length);
-  };
+    if (showsSpace) return undefined;
+    const effect = current.effect({ el: vantaRef.current, ...current.settings });
+    setRunning({ of: current, effect });
+    return () => {
+      effect.destroy();
+      setRunning(null);
+    };
+  }, [showsSpace, current]);
 
   const hideContent = () => {
     flexRef.current.style.display = "none";
@@ -208,10 +211,9 @@ const App = () => {
     }
   };
 
-  const currentEffectConfig = vantaEffects[(index - 1 + vantaEffects.length) % vantaEffects.length];
-
   return (
-    <>
+    <BackdropState value={backdrop}>
+      {showsSpace && <SpaceBackdrop paused={still || covered} />}
       <Vanta ref={vantaRef}>
         <Routes>
           <Route
@@ -252,35 +254,37 @@ const App = () => {
           >
             <TiltWrapperShell>
               <TiltWrapper style={{ borderRadius: "1rem" }}>
-                <RightCol vantaEffect={currentEffectConfig} style={{ margin: 0 }} />
+                <RightCol vantaEffect={current} style={{ margin: 0 }} />
               </TiltWrapper>
             </TiltWrapperShell>
               <LeftCol>
                 <ButtonGroup>
                   <ButtonContainer
-                    onClick={() => {
-                      changeEffect(vantaEffect);
-                    }}
+                    onClick={() => setIndex((index + 1) % effects.length)}
                   >
                     <Button
-                      vantaEffect={currentEffectConfig}
+                      vantaEffect={current}
                     />
                   </ButtonContainer>
-                  <ButtonContainer
-                    onClick={() => setShowPanel(prev => !prev)}
-                  >
-                    <Button
-                      vantaEffect={currentEffectConfig}
-                      text={showPanel ? "CLOSE" : "CUSTOMIZE"}
-                    />
-                  </ButtonContainer>
+                  {showsSpace ? (
+                    <ButtonContainer motionOnly onClick={() => setStill(!still)}>
+                      <Button vantaEffect={current} text={still ? "PLAY" : "PAUSE"} />
+                    </ButtonContainer>
+                  ) : (
+                    <ButtonContainer onClick={() => setShowPanel(prev => !prev)}>
+                      <Button
+                        vantaEffect={current}
+                        text={showPanel ? "CLOSE" : "CUSTOMIZE"}
+                      />
+                    </ButtonContainer>
+                  )}
                 </ButtonGroup>
                 {/* Mobile-only: panel below buttons */}
                 <div className="mobile-control-panel">
                   <AnimatePresence>
                     {showPanel && vantaEffect && (
                       <ControlPanel
-                        currentEffect={currentEffectConfig?.name}
+                        currentEffect={current.name}
                         vantaEffect={vantaEffect}
                       />
                     )}
@@ -292,20 +296,20 @@ const App = () => {
                     setResumeLayout={() => navigate("/resume")}
                     setPortfolioLayout={() => navigate("/portfolio")}
                     resumeLayout={false}
-                    vantaEffect={currentEffectConfig}
+                    vantaEffect={current}
                     onOpenCaseStudy={() => navigate(`/portfolio/${LATEST_CASE_STUDY_ID}`)}
                   />
                   <ControlPanelWrapper
                     className="desktop-control-panel"
                     animate={{
-                      width: showPanel && currentEffectConfig ? 420 : 0,
+                      width: showPanel && vantaEffect ? 420 : 0,
                     }}
                     transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
                   >
                     <AnimatePresence>
                       {showPanel && vantaEffect && (
                         <ControlPanel
-                          currentEffect={currentEffectConfig?.name}
+                          currentEffect={current.name}
                           vantaEffect={vantaEffect}
                         />
                       )}
@@ -318,7 +322,16 @@ const App = () => {
           />
         </Routes>
       </Vanta>
-    </>
+      {/^\/(portfolio|resume)/.test(location.pathname) && (
+        <PageToggle>
+          <PlayToggle
+            wanted={!still}
+            setWanted={(wanted) => setStill(!wanted)}
+            label="the moving background"
+          />
+        </PageToggle>
+      )}
+    </BackdropState>
   );
 };
 

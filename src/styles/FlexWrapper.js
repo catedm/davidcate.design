@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 
 const getBorder = currentEffect => {
   switch (currentEffect) {
+    case "Space":
+      return "2px solid #FFF";
     case "NET":
       return "2px solid #FFF";
     case "Halo":

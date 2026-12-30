@@ -12,7 +12,7 @@ const TONES = {
   navy: "#1d3169",
   ink: INK,
 };
-const STACK = "@media (max-width: 960px)";
+const STACK = "@media (max-width: 1100px)";
 
 export const GalleryPage = styled.main`
   width: 100%;
@@ -25,7 +25,7 @@ export const GalleryPage = styled.main`
 
   > header,
   > footer {
-    max-width: 1240px;
+    max-width: 1400px;
     margin: 0 auto;
   }
   > header {
@@ -35,14 +35,14 @@ export const GalleryPage = styled.main`
     border: 0;
     font-family: ${sans};
     font-weight: 500;
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-size: clamp(3.25rem, 6.5vw, 5.25rem);
     line-height: 1.05;
     letter-spacing: -0.03em;
   }
   > header p {
     max-width: 46ch;
-    margin: 1rem 0 0;
-    font-size: 1.125rem;
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
     line-height: 1.5;
     color: ${QUIET};
   }
@@ -51,7 +51,7 @@ export const GalleryPage = styled.main`
     flex-wrap: wrap;
     gap: 0.75rem 2rem;
     padding: 4rem 0;
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
   }
   a {
     text-underline-offset: 0.25em;
@@ -88,7 +88,7 @@ export const GalleryNav = styled.nav`
     min-height: 2.75rem;
     padding: 0 1rem;
     border-radius: 999px;
-    font-size: 1rem;
+    font-size: 1.125rem;
     white-space: nowrap;
     text-decoration: none;
   }
@@ -121,7 +121,7 @@ export const GalleryNav = styled.nav`
 export const Gallery = styled.div`
   display: grid;
   gap: 1.5rem;
-  max-width: 1288px;
+  max-width: 1448px;
   margin: 0 auto;
 
   ${STACK} {
@@ -135,7 +135,7 @@ export const Gallery = styled.div`
 export const Piece = styled.article`
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 13fr) minmax(0, 10fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 3rem;
   align-items: center;
   padding: 1.5rem;
@@ -155,7 +155,7 @@ export const Piece = styled.article`
     transition: transform 0.2s ease-out;
   }
 
-  @media (hover: hover) and (min-width: 961px) {
+  @media (hover: hover) and (min-width: 1101px) {
     &:hover {
       background: #1f2123;
     }
@@ -166,7 +166,7 @@ export const Piece = styled.article`
       transform: translateX(4px);
     }
   }
-  @media (max-width: 1336px) {
+  @media (max-width: 1576px) {
     margin: 0 -1.5rem;
   }
   ${STACK} {
@@ -192,7 +192,7 @@ export const PieceText = styled.div`
     list-style: none;
   }
   .meta {
-    font-size: 0.9375rem;
+    font-size: 1.125rem;
     line-height: 1.4;
     color: ${QUIET};
   }
@@ -211,8 +211,8 @@ export const PieceText = styled.div`
     font-family: ${sans};
     font-style: normal;
     font-weight: 500;
-    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
-    line-height: 1.22;
+    font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+    line-height: 1.15;
     letter-spacing: -0.015em;
     text-wrap: balance;
   }
@@ -221,9 +221,9 @@ export const PieceText = styled.div`
   }
   p {
     max-width: 56ch;
-    margin: 0.75rem 0 0;
-    font-size: 1rem;
-    line-height: 1.55;
+    margin: 0.9rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.5;
     color: ${QUIET};
   }
   p.result {
@@ -231,7 +231,7 @@ export const PieceText = styled.div`
   }
   p.result strong {
     margin-right: 0.15rem;
-    font-size: 1.1875rem;
+    font-size: 1.5rem;
     font-weight: 600;
   }
   .tags {
@@ -239,10 +239,10 @@ export const PieceText = styled.div`
     margin-top: 1.25rem;
   }
   .tags li {
-    padding: 0.35rem 0.8rem;
+    padding: 0.4rem 1rem;
     border-radius: 999px;
     background: ${RAISED};
-    font-size: 0.9375rem;
+    font-size: 1.125rem;
     line-height: 1.35;
     color: #d5d8db;
     transition: background-color 0.2s ease-out;
@@ -251,8 +251,8 @@ export const PieceText = styled.div`
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    margin-top: 1.5rem;
-    font-size: 1rem;
+    margin-top: 1.75rem;
+    font-size: 1.25rem;
     font-weight: 500;
   }
 `;
@@ -324,7 +324,7 @@ export const RunSheet = styled.ol`
     align-items: baseline;
     gap: 1rem;
     padding: clamp(0.5rem, 1.4vw, 1.1rem) 0;
-    font-size: clamp(1.125rem, 1.9vw, 1.5rem);
+    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
     line-height: 1.2;
   }
   li + li {
@@ -337,7 +337,7 @@ export const RunSheet = styled.ol`
   small {
     display: block;
     margin-top: 0.35rem;
-    font-size: 1rem;
+    font-size: 1.125rem;
     color: ${QUIET};
   }
   li[data-result="Failed"] strong {
@@ -370,7 +370,7 @@ export const EvalSheet = styled.div`
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    font-size: clamp(1.0625rem, 1.75vw, 1.5rem);
     line-height: 1.2;
   }
   li div {
@@ -411,12 +411,12 @@ export const EvalChange = styled.div`
   justify-content: center;
   gap: 0.3rem;
   box-sizing: border-box;
-  height: 6.25rem;
+  height: 7rem;
   margin-right: 3.25rem; /* clear of the pause button */
   padding: 0 1rem;
   border-radius: 8px;
   background: ${HEADER};
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.3;
   animation: ${changeIn} 0.25s ease-out;
 
@@ -428,7 +428,7 @@ export const EvalChange = styled.div`
     font-weight: 600;
   }
   small {
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 400;
     white-space: nowrap;
     color: ${QUIET};
@@ -436,7 +436,7 @@ export const EvalChange = styled.div`
   del,
   ins {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.875rem;
+    font-size: 1rem;
     text-decoration: none;
   }
   del {
@@ -447,17 +447,19 @@ export const EvalChange = styled.div`
   }
 
   @media (max-width: 600px) {
+    height: 6.25rem;
     padding: 0 0.75rem;
+    font-size: 0.9375rem;
     strong {
       gap: 0.5rem;
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
     }
     small {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
     }
     del,
     ins {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {

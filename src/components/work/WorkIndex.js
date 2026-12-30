@@ -1,14 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useScrollToTop } from "../useScrollToTop";
 import { GalleryPage, GalleryNav, Gallery, Piece, PieceText } from "../../styles";
 import { workPages } from "../../data/workPages";
+import { SpaceBackdrop } from "./SpaceBackdrop";
 import { stages } from "./stages";
 
 const WorkIndex = () => {
   useScrollToTop();
+  const [still, setStill] = useState(false);
   return (
     <GalleryPage>
+      <SpaceBackdrop paused={still} />
       <GalleryNav aria-label="Site">
         <Link to="/">David Cate</Link>
         <Link to="/work" aria-current="page">
@@ -66,6 +69,9 @@ const WorkIndex = () => {
         <a href="https://www.linkedin.com/in/david-cate-73363b84/" target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
+        <button type="button" onClick={() => setStill(!still)}>
+          {still ? "Move the background" : "Pause the background"}
+        </button>
       </footer>
     </GalleryPage>
   );

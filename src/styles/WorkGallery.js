@@ -2,8 +2,8 @@ import styled, { keyframes } from "styled-components";
 import { INK, HEADER, DEPT, sans } from "./palette";
 
 // The dark /work index: a row per project, picture on the left, words on the right.
-const QUIET = "#b4b8bd"; // secondary text on HEADER
-const RAISED = "#222426"; // tags, and a row under the pointer
+const QUIET = "#c3c7cc"; // secondary text
+const RAISED = "#222426"; // the nav
 const TONES = {
   oxblood: "#5c0c0c", // the site's wave background
   slate: "#3d4366", // the rest are deep versions of the product's own colors
@@ -19,7 +19,8 @@ export const GalleryPage = styled.main`
   align-self: stretch;
   box-sizing: border-box;
   padding: 0 clamp(1.25rem, 5vw, 4rem);
-  background: ${HEADER};
+  position: relative;
+  isolation: isolate; /* keeps the moving backdrop just behind the page */
   color: #fff;
   font-family: ${sans};
 
@@ -52,6 +53,21 @@ export const GalleryPage = styled.main`
     gap: 0.75rem 2rem;
     padding: 4rem 0;
     font-size: 1.25rem;
+  }
+  > footer button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    > footer button {
+      display: none; /* nothing is moving */
+    }
   }
   a {
     text-underline-offset: 0.25em;
@@ -157,10 +173,10 @@ export const Piece = styled.article`
 
   @media (hover: hover) and (min-width: 1101px) {
     &:hover {
-      background: #1f2123;
+      background: rgba(255, 255, 255, 0.05);
     }
     &:hover .tags li {
-      background: #33363a;
+      background: rgba(255, 255, 255, 0.14);
     }
     &:hover .more svg {
       transform: translateX(4px);
@@ -241,10 +257,10 @@ export const PieceText = styled.div`
   .tags li {
     padding: 0.4rem 1rem;
     border-radius: 999px;
-    background: ${RAISED};
+    background: rgba(255, 255, 255, 0.11);
+    color: #fff;
     font-size: 1.125rem;
     line-height: 1.35;
-    color: #d5d8db;
     transition: background-color 0.2s ease-out;
   }
   .more {

@@ -15,6 +15,18 @@ export const workPages = [
     tags: ["Product UI", "Synced filters", "Early access feedback"],
   },
   {
+    path: "/work/agent-evals",
+    skill: "AI evaluation",
+    company: "Smartsheet",
+    title: "Right answers from an AI agent",
+    headline: "Making sure an AI agent gives people right answers",
+    lead: "5 out of 5",
+    result: "on the weakest scenarios, which cleared the agent to launch",
+    summary:
+      "I joined the agent team with no background in this. Within weeks I owned the tests that decided whether a new agent was ready.",
+    tags: ["LLM evals", "Local test harness", "Agent launch"],
+  },
+  {
     path: "/work/capacity-grid",
     skill: "Performance and production issues",
     company: "Smartsheet",
@@ -83,8 +95,8 @@ export const workPages = [
     lead: "325",
     result: "merge requests reviewed, from 43 people across 13 repositories",
     summary:
-      "I also trained five engineers to test AI agents, and wrote the guidelines for how my team tests.",
-    tags: ["Code review", "AI evals", "Training"],
+      "I also train engineers hands-on, and wrote the guidelines for how my team tests.",
+    tags: ["Code review", "Training", "Written guidelines"],
   },
 ];
 

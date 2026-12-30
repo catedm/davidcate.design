@@ -10,6 +10,7 @@ const TONES = {
   plum: "#54203c",
   teal: "#0f4d45",
   navy: "#1d3169",
+  umber: "#5e3312",
   ink: INK,
 };
 const STACK = "@media (max-width: 960px)";
@@ -339,6 +340,56 @@ export const RunSheet = styled.ol`
   li[data-result="Failed"] strong {
     font-weight: 600;
     color: #ff9d94;
+  }
+`;
+
+export const EvalSheet = styled.ol`
+  position: absolute;
+  inset: 0 8% 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.6rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1.25;
+  }
+  div {
+    display: flex;
+    gap: clamp(3px, 0.5vw, 6px);
+  }
+  i {
+    box-sizing: border-box;
+    width: clamp(18px, 2.4vw, 32px);
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: ${DEPT.Product};
+  }
+  i[data-right="false"] {
+    border: 2px solid #ffb3a8;
+    background: none;
+  }
+  & + p {
+    position: absolute;
+    left: 8%;
+    bottom: 7%;
+    margin: 0;
+    font-size: 1rem;
+    color: #f0d9c8;
+  }
+
+  @media (max-width: 600px) {
+    li:last-child {
+      display: none; /* four don't fit above the caption */
+    }
   }
 `;
 

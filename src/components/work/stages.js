@@ -1,6 +1,6 @@
 import React from "react";
 import { PreviewClip } from "./PreviewClip";
-import { Stage, RunSheet, ReviewField } from "../../styles";
+import { Stage, RunSheet, EvalSheet, ReviewField } from "../../styles";
 import scenarioClip from "../../assets/scenario-planning-preview.mp4";
 import scenarioPoster from "../../assets/scenario-planning-preview-poster.webp";
 import gridClip from "../../assets/capacity-grid-before-after.mp4";
@@ -41,6 +41,32 @@ const ReleaseStage = () => (
   </Stage>
 );
 
+// Sample questions and results, invented for this picture.
+const EVALS = [
+  { ask: "Are there duplicates?", right: 5 },
+  { ask: "Which rows are missing a field?", right: 5 },
+  { ask: "What starts next quarter?", right: 3 },
+  { ask: "Which projects have no owner?", right: 5 },
+];
+
+const EvalStage = () => (
+  <Stage tone="umber">
+    <EvalSheet>
+      {EVALS.map(({ ask, right }) => (
+        <li key={ask}>
+          <span>{ask}</span>
+          <div role="img" aria-label={`Right ${right} times out of 5`}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <i key={n} data-right={n <= right} />
+            ))}
+          </div>
+        </li>
+      ))}
+    </EvalSheet>
+    <p>Sample questions, each asked five times</p>
+  </Stage>
+);
+
 const REVIEWS = 325;
 
 const ReviewStage = () => (
@@ -62,6 +88,7 @@ export const stages = {
     height: 720,
     label: "Scenario Planning, scrolling the timeline and the capacity grid",
   }),
+  "/work/agent-evals": EvalStage,
   "/work/capacity-grid": clipStage("slate", {
     src: gridClip,
     poster: gridPoster,

@@ -201,3 +201,31 @@ export const StageList = styled.ol`
     color: ${SOFT};
   }
 `;
+
+export const ColumnList = styled.ul`
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+
+  li {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid ${RULE};
+    background: #f1f2f4;
+    font-size: 1rem;
+  }
+  li[data-needed="true"] {
+    border-color: ${GOOD};
+    background: #fff;
+    color: ${GOOD};
+    font-weight: 600;
+  }
+  li[data-missing="true"] {
+    border: 1px dashed ${BAD};
+    background: #fff;
+    color: ${BAD};
+    font-weight: 600;
+  }
+`;

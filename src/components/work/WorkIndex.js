@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useScrollToTop } from "../useScrollToTop";
-import { GalleryPage, GalleryNav, FilterChips, Gallery, Piece, PieceText } from "../../styles";
+import { GalleryPage, FilterChips, Gallery, Piece, PieceText } from "../../styles";
 import { workPages } from "../../data/workPages";
-import { SpaceBackdrop } from "./SpaceBackdrop";
+import { useBackdrop } from "./backdropState";
 import { stages } from "./stages";
 
 const ALL = "All";
@@ -11,7 +11,7 @@ const CATEGORIES = [ALL, ...new Set(workPages.map(({ skill }) => skill))];
 
 const WorkIndex = () => {
   useScrollToTop();
-  const [still, setStill] = useState(false);
+  const { still, setStill } = useBackdrop();
   // The category is in the address, so a filtered page can be linked to, and the
   // back button returns to it from a case study.
   const [params, setParams] = useSearchParams();
@@ -22,18 +22,6 @@ const WorkIndex = () => {
     setParams(name === ALL ? {} : { category: name }, { replace: true, preventScrollReset: true });
   return (
     <GalleryPage>
-      <SpaceBackdrop paused={still} />
-      <GalleryNav aria-label="Site">
-        <Link to="/">David Cate</Link>
-        <Link to="/work" aria-current="page">
-          Work
-        </Link>
-        <Link to="/portfolio">Projects</Link>
-        <Link to="/resume" data-main>
-          Resume
-        </Link>
-      </GalleryNav>
-
       <header>
         <h1>Selected work</h1>
         <p>

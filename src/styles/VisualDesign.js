@@ -25,20 +25,15 @@ export const DesignHero = styled.header`
   max-width: 1184px;
   box-sizing: border-box;
   margin: 0 auto;
-  padding: 2rem 2rem 5rem;
+  padding: 9rem 2rem 5rem;
   color: #fff;
 
-  && a {
-    color: #fff;
-    font-size: 1.125rem;
-    text-underline-offset: 0.25em;
-  }
-  && a:focus-visible {
+  button:focus-visible {
     outline-color: #fff;
   }
   h1 {
     border: 0;
-    margin: 5rem 0 1.5rem;
+    margin: 0 0 1.5rem;
     font-family: ${sans};
     font-weight: 500;
     font-size: clamp(2.75rem, 6.5vw, 5.25rem);
@@ -59,10 +54,7 @@ export const DesignHero = styled.header`
   }
 
   @media (max-width: 710px) {
-    padding: 1.5rem 1.25rem 5rem;
-    h1 {
-      margin-top: 3rem;
-    }
+    padding: 7rem 1.25rem 5rem;
     p {
       font-size: 1.25rem;
     }

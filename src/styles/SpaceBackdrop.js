@@ -13,6 +13,18 @@ export const Backdrop = styled.div`
   }
 `;
 
+// Holds the pause button in the corner of pages that have no place for one.
+export const PageToggle = styled.div`
+  position: fixed;
+  z-index: 103; /* over an open project, under the nav */
+  right: 0;
+  bottom: 0;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none; /* nothing is moving */
+  }
+`;
+
 // A closed curve with no stops, drawn as many short straight steps. Offsets are
 // from the glow's own center; turns and phases differ so the overlaps keep changing.
 const STEPS = 32;

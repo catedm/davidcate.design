@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { useScrollToTop } from "./useScrollToTop";
 import {
   ResumeGrid,
   ResumeCard,
@@ -111,31 +111,10 @@ const skills = [
   },
 ];
 
-export const Resume = ({ setResumeLayout }) => {
+export const Resume = () => {
+  useScrollToTop();
   return (
     <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        style={{ alignSelf: "flex-start", padding: "1rem 2rem 0" }}
-      >
-        <button
-          onClick={() => setResumeLayout(false)}
-          style={{
-            background: "rgba(255,255,255,0.12)",
-            border: "1px solid rgba(255,255,255,0.25)",
-            color: "#fff",
-            borderRadius: "999px",
-            padding: "0.4rem 1rem",
-            cursor: "pointer",
-            fontSize: "0.9rem",
-            fontWeight: 600,
-            backdropFilter: "blur(6px)",
-          }}
-        >
-          ← Back
-        </button>
-      </motion.div>
       <ResumeGrid variants={container} initial="hidden" animate="visible" exit="exit">
         {/* Education */}
         <ResumeCard variants={itemVariant} area="edu">

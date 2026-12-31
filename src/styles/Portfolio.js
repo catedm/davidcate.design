@@ -24,7 +24,7 @@ export const PortfolioGrid = styled(motion.div)`
   grid-template-columns: repeat(12, 1fr);
   grid-auto-rows: 200px;
   gap: 1rem;
-  padding: 1.5rem 2rem 2rem;
+  padding: 0 2rem 2rem;
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
@@ -32,7 +32,7 @@ export const PortfolioGrid = styled(motion.div)`
   @media (max-width: 710px) {
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: 140px;
-    padding: 1rem;
+    padding: 0 1rem 1rem;
   }
 `;
 
@@ -119,7 +119,7 @@ export const ExpandedCard = styled(motion.div)`
   display: flex;
   flex-direction: column;
   width: min(620px, 90vw);
-  height: min(700px, 85vh);
+  height: min(700px, 85vh, calc(100vh - 7rem));
   color: #fff;
   flex-shrink: 0;
   will-change: transform;

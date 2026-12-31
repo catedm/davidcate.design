@@ -2,6 +2,7 @@ import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { portfolioSections, findPortfolioItem } from "../data/portfolioItems";
+import { useScrollToTop } from "./useScrollToTop";
 import { CaseStudy } from "./CaseStudy";
 import {
   PortfolioGrid,
@@ -35,7 +36,8 @@ const cellVariants = {
   visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 22 } },
 };
 
-const Portfolio = ({ onClose }) => {
+const Portfolio = () => {
+  useScrollToTop();
   // The open piece comes from the URL: /portfolio/<id>.
   const { id } = useParams();
   const location = useLocation();
@@ -57,30 +59,9 @@ const Portfolio = ({ onClose }) => {
 
   return (
     <div style={{ width: "100%", position: "relative", paddingBottom: "3rem" }}>
-      {/* Back button */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        style={{ padding: "1rem 2rem 0" }}
-      >
-        <button
-          onClick={onClose}
-          style={{
-            background: "rgba(255,255,255,0.12)",
-            border: "1px solid rgba(255,255,255,0.25)",
-            color: "#fff",
-            borderRadius: "999px",
-            padding: "0.4rem 1rem",
-            cursor: "pointer",
-            fontSize: "0.9rem",
-            fontWeight: 600,
-            backdropFilter: "blur(6px)",
-          }}
-        >
-          ← Back
-        </button>
-      </motion.div>
-
+      {/* A case study is see-through down to the site's backdrop, so the grid
+          under it steps aside. */}
+      <div style={{ opacity: caseStudyItem ? 0 : 1, transition: "opacity 0.22s ease-out" }}>
       <PortfolioGrid
         variants={gridVariants}
         initial="hidden"
@@ -117,18 +98,21 @@ const Portfolio = ({ onClose }) => {
           </GridCell>
         ))}
       </PortfolioGrid>
+      </div>
 
       {/* Expanded overlay */}
       <AnimatePresence>
         {anyOpen && (
           <>
-            <PortfolioScrim
-              key="scrim"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={closePiece}
-            />
+            {!caseStudyItem && (
+              <PortfolioScrim
+                key="scrim"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={closePiece}
+              />
+            )}
             <div
               key="overlay-container"
               style={{
@@ -137,6 +121,7 @@ const Portfolio = ({ onClose }) => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                paddingTop: "5rem", // clear of the nav
                 zIndex: 101,
                 pointerEvents: "none",
               }}

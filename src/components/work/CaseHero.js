@@ -1,5 +1,4 @@
 import React, { useRef } from "react";
-import { Link } from "react-router-dom";
 import { DesignHero } from "../../styles";
 import { useBackdrop, useCoverBackdrop } from "./backdropState";
 import { PlayToggle, useOnScreenPlay } from "./onScreenPlay";
@@ -13,7 +12,6 @@ const CaseHero = ({ title, children }) => {
   useCoverBackdrop(!playing);
   return (
     <DesignHero ref={ref}>
-      <Link to="/">David Cate</Link>
       <h1>{title}</h1>
       <p>{children}</p>
       <PlayToggle wanted={!still} setWanted={(wanted) => setStill(!wanted)} label="the moving background" />

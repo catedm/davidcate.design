@@ -13,10 +13,6 @@ export const GlobalStyles = createGlobalStyle`
         box-sizing: border-box;
     }
     
-    .vanta-canvas {
-      z-index: -1 !important;
-    }
-    
     h1 {
         border-bottom: 1px solid #FFF;
         padding: 0;
@@ -83,17 +79,6 @@ export const GlobalStyles = createGlobalStyle`
         right: auto !important;
         margin-top: 1rem;
         width: 100%;
-      }
-      /* Control panel: hide desktop (side-by-side) version */
-      .desktop-control-panel {
-        display: none !important;
-      }
-    }
-
-    @media (min-width: 711px) {
-      /* Control panel: hide mobile (stacked) version */
-      .mobile-control-panel {
-        display: none !important;
       }
     }
 `;

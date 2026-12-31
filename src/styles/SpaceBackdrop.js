@@ -16,7 +16,7 @@ export const Backdrop = styled.div`
 // Holds the pause button in the corner of pages that have no place for one.
 export const PageToggle = styled.div`
   position: fixed;
-  z-index: 103; /* over an open project */
+  z-index: 103; /* over an open project, under the nav */
   right: 0;
   bottom: 0;
 

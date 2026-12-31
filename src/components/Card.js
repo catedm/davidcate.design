@@ -1,15 +1,15 @@
 import React from "react";
 import { Card as CardFace, Icons, Button, ButtonGroup } from "../styles";
 
-const Card = ({ vantaEffect, setResumeLayout, setPortfolioLayout, onOpenCaseStudy }) => {
+const Card = ({ setResumeLayout, setPortfolioLayout, onOpenCaseStudy }) => {
   return (
     <>
-        <CardFace vantaEffect={vantaEffect}>
+        <CardFace>
         <h1>David Cate</h1>
         <h2>Senior Frontend Engineer </h2>
         <p>10 years building enterprise-scale interfaces — <br />
 data-heavy systems, auth platforms, and design systems.</p>
-        <Icons vantaEffect={vantaEffect}>
+        <Icons>
           <a
             href="https://www.linkedin.com/in/david-cate-73363b84/"
             target="_blank"
@@ -43,10 +43,10 @@ data-heavy systems, auth platforms, and design systems.</p>
           </a>
         </p>
         <ButtonGroup>
-          <Button vantaEffect={vantaEffect} onClick={() => setResumeLayout(true)}>
+          <Button onClick={() => setResumeLayout(true)}>
             <span>RESUME</span>
           </Button>
-          <Button vantaEffect={vantaEffect} onClick={() => setPortfolioLayout(true)}>
+          <Button onClick={() => setPortfolioLayout(true)}>
             <span>PORTFOLIO</span>
           </Button>
         </ButtonGroup>

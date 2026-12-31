@@ -3,7 +3,6 @@ import { INK, HEADER, DEPT, sans } from "./palette";
 
 // The dark /work index: a row per project, picture on the left, words on the right.
 const QUIET = "#cdd1d5"; // secondary text
-const RAISED = "#222426"; // the nav
 const TONES = {
   oxblood: "#5c0c0c", // the site's wave background
   slate: "#3d4366", // the rest are deep versions of the product's own colors
@@ -85,55 +84,6 @@ export const GalleryPage = styled.main`
   ${STACK} {
     > header {
       padding: 7rem 0 2rem;
-    }
-  }
-`;
-
-export const GalleryNav = styled.nav`
-  position: fixed;
-  z-index: 2;
-  top: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.375rem;
-  border-radius: 999px;
-  background: ${RAISED};
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-
-  a {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border-radius: 999px;
-    font-size: 1.125rem;
-    white-space: nowrap;
-    text-decoration: none;
-  }
-  a:hover,
-  a[aria-current] {
-    background: #3a3d40;
-  }
-  a[data-main] {
-    background: #fff;
-    color: ${INK};
-  }
-  a[data-main]:hover {
-    background: #dfe1e3;
-  }
-
-  @media (max-width: 420px) {
-    a {
-      padding: 0 0.75rem;
-      font-size: 0.9375rem;
-    }
-  }
-  @media (max-width: 360px) {
-    gap: 0;
-    a {
-      padding: 0 0.55rem;
     }
   }
 `;

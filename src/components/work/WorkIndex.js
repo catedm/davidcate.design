@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useScrollToTop } from "../useScrollToTop";
-import { GalleryPage, GalleryNav, FilterChips, Gallery, Piece, PieceText } from "../../styles";
+import { GalleryPage, FilterChips, Gallery, Piece, PieceText } from "../../styles";
 import { workPages } from "../../data/workPages";
 import { useBackdrop } from "./backdropState";
 import { stages } from "./stages";
@@ -22,17 +22,6 @@ const WorkIndex = () => {
     setParams(name === ALL ? {} : { category: name }, { replace: true, preventScrollReset: true });
   return (
     <GalleryPage>
-      <GalleryNav aria-label="Site">
-        <Link to="/">David Cate</Link>
-        <Link to="/work" aria-current="page">
-          Work
-        </Link>
-        <Link to="/portfolio">Projects</Link>
-        <Link to="/resume" data-main>
-          Resume
-        </Link>
-      </GalleryNav>
-
       <header>
         <h1>Selected work</h1>
         <p>

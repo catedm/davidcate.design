@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
-import { SpaceBackdrop } from "./work/SpaceBackdrop";
-import { useBackdrop, useCoverBackdrop } from "./work/backdropState";
 import { CloseButton, TagRow, Tag } from "../styles/Portfolio";
 
 const BORDER = "rgba(255,255,255,0.08)";
@@ -31,10 +29,6 @@ const CaseStudy = ({ item, onClose }) => {
   const problemText = item.caseStudyData?.problemText ?? "";
   const outcome     = item.caseStudyData?.outcome     ?? [];
 
-  // This covers the whole page, so it brings its own backdrop and rests the other.
-  const { still } = useBackdrop();
-  useCoverBackdrop(true);
-
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -61,8 +55,6 @@ const CaseStudy = ({ item, onClose }) => {
       }}
       className="case-study-grid"
     >
-      <SpaceBackdrop paused={still} />
-
       {/* ── Left column ── */}
       <div className="case-study-left-col" style={{ display: "flex", flexDirection: "column", borderRight: `1px solid ${BORDER}`, overflow: "hidden" }}>
 
@@ -74,7 +66,8 @@ const CaseStudy = ({ item, onClose }) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          padding: "1.5rem",
+          padding: "5.5rem 1.5rem 1.5rem",
+          boxSizing: "border-box",
         }}>
           {item.image && (
             <img
@@ -120,7 +113,7 @@ const CaseStudy = ({ item, onClose }) => {
       <div style={{
         overflowY: "auto",
         minHeight: 0,
-        padding: "2rem 2.25rem 2.5rem",
+        padding: "6.5rem 2.25rem 2.5rem",
         scrollbarWidth: "thin",
         scrollbarColor: "rgba(255,255,255,0.08) transparent",
       }}>
@@ -247,7 +240,7 @@ const CaseStudy = ({ item, onClose }) => {
         </motion.div>
       </div>
 
-      <CloseButton onClick={onClose} style={{ position: "fixed", top: "1.25rem", right: "1.25rem", zIndex: 5 }}>
+      <CloseButton onClick={onClose} style={{ position: "fixed", top: "6rem", right: "1.25rem", zIndex: 5 }}>
         ✕
       </CloseButton>
     </motion.div>

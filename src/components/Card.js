@@ -6,7 +6,7 @@ const Card = ({ setResumeLayout, setPortfolioLayout, onOpenCaseStudy }) => {
     <>
         <CardFace>
         <h1>David Cate</h1>
-        <h2>Senior Frontend Engineer </h2>
+        <h2>Senior Fullstack Engineer</h2>
         <p>10 years building enterprise-scale interfaces — <br />
 data-heavy systems, auth platforms, and design systems.</p>
         <Icons>

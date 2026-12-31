@@ -1,6 +1,7 @@
 import React from "react";
 import { PreviewClip } from "./PreviewClip";
 import { EvalStage } from "./EvalStage";
+import { ProgressStage } from "./ProgressStage";
 import { ReleaseStage } from "./ReleaseStage";
 import { Stage, ReviewField } from "../../styles";
 import scenarioClip from "../../assets/scenario-planning-preview.mp4";
@@ -41,6 +42,7 @@ export const stages = {
     height: 720,
     label: "Scenario Planning, scrolling the timeline and the capacity grid",
   }),
+  "/work/agent-progress": ProgressStage,
   "/work/agent-evals": EvalStage,
   "/work/capacity-grid": clipStage("slate", {
     src: gridClip,

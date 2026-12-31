@@ -24,9 +24,13 @@ export const GalleryPage = styled.main`
   color: #fff;
   font-family: ${sans};
 
+  @media (min-width: 1101px) {
+    padding: 0 6rem;
+  }
+
   > header,
   > footer {
-    max-width: 1400px;
+    max-width: 1336px;
     margin: 0 auto;
   }
   > header {
@@ -134,10 +138,59 @@ export const GalleryNav = styled.nav`
   }
 `;
 
+export const FilterChips = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  max-width: 1336px;
+  margin: 0 auto 3rem;
+
+  button {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font: 400 1.0625rem ${sans};
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: #fff;
+  }
+  button[aria-pressed="true"] {
+    border-color: #fff;
+    background: #fff;
+    color: ${INK};
+  }
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* One row that scrolls sideways, out to both edges of the screen. */
+  @media (max-width: 710px) {
+    flex-wrap: nowrap;
+    margin: 0 calc(-1 * clamp(1.25rem, 5vw, 4rem)) 2.5rem;
+    padding: 0.25rem clamp(1.25rem, 5vw, 4rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+`;
+
 export const Gallery = styled.div`
   display: grid;
   gap: 1.5rem;
-  max-width: 1448px;
+  max-width: 1384px;
   margin: 0 auto;
 
   ${STACK} {
@@ -550,4 +603,66 @@ export const ReviewField = styled.div`
     aspect-ratio: 1;
     background: ${DEPT.Creative};
   }
+`;
+
+/* The sample agent chat, on /work and on its own page */
+
+export const ChatSheet = styled.div`
+  position: absolute;
+  inset: 7% 7% 7%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  color: #fff;
+  font-family: ${sans};
+
+  && p {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(1.125rem, 1.9vw, 1.625rem);
+    line-height: 1.35;
+    animation: ${changeIn} 0.25s ease-out;
+  }
+  && .question {
+    align-self: flex-end;
+    max-width: 85%;
+    margin-bottom: 0.25rem;
+    padding: 0.65rem 1rem;
+    border-radius: 14px 14px 3px 14px;
+    background: #fff;
+    color: ${INK};
+    animation: none;
+  }
+  && .update {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .update::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.45em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: ${PASSED};
+  }
+  && .answer {
+    margin-right: 3.25rem;
+    padding: 0.8rem 1rem;
+    border-radius: 14px 14px 14px 3px;
+    background: ${HEADER};
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    && p {
+      animation: none;
+    }
+  }
+`;
+
+export const ChatStage = styled.div`
+  position: relative;
+  height: 18rem;
+  background: ${TONES.navy};
 `;

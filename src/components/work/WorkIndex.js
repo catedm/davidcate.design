@@ -1,14 +1,25 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useScrollToTop } from "../useScrollToTop";
-import { GalleryPage, GalleryNav, Gallery, Piece, PieceText } from "../../styles";
+import { GalleryPage, GalleryNav, FilterChips, Gallery, Piece, PieceText } from "../../styles";
 import { workPages } from "../../data/workPages";
 import { useBackdrop } from "./backdropState";
 import { stages } from "./stages";
 
+const ALL = "All";
+const CATEGORIES = [ALL, ...new Set(workPages.map(({ skill }) => skill))];
+
 const WorkIndex = () => {
   useScrollToTop();
   const { still, setStill } = useBackdrop();
+  // The category is in the address, so a filtered page can be linked to, and the
+  // back button returns to it from a case study.
+  const [params, setParams] = useSearchParams();
+  const asked = params.get("category");
+  const category = CATEGORIES.includes(asked) ? asked : ALL;
+  const shown = workPages.filter(({ skill }) => category === ALL || skill === category);
+  const choose = (name) =>
+    setParams(name === ALL ? {} : { category: name }, { replace: true, preventScrollReset: true });
   return (
     <GalleryPage>
       <GalleryNav aria-label="Site">
@@ -24,11 +35,25 @@ const WorkIndex = () => {
 
       <header>
         <h1>Selected work</h1>
-        <p>What I do as a senior frontend engineer, with a real project behind each part of it.</p>
+        <p>
+          I’m a senior full-stack engineer with a frontend lean. I build the interface and the services
+          behind it.
+        </p>
       </header>
 
+      <FilterChips role="group" aria-label="Filter work by category">
+        {CATEGORIES.map((name) => (
+          <button key={name} type="button" aria-pressed={name === category} onClick={() => choose(name)}>
+            {name}
+          </button>
+        ))}
+        <span role="status">
+          Showing {shown.length} of {workPages.length}
+        </span>
+      </FilterChips>
+
       <Gallery>
-        {workPages.map(({ path, skill, company, headline, lead, result, summary, tags }) => {
+        {shown.map(({ path, skill, company, headline, lead, result, summary, tags }) => {
           const Stage = stages[path];
           return (
             <Piece key={path}>

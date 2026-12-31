@@ -26,8 +26,8 @@ const WorkIndex = () => {
       <header>
         <h1>Selected work</h1>
         <p>
-          I’m a senior full-stack engineer with a frontend lean. I build the interface, and the services
-          behind it when the work calls for it.
+          I’m a senior full-stack engineer with a frontend lean. I build the interface and the services
+          behind it.
         </p>
       </header>
 

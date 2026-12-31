@@ -12,12 +12,25 @@ import filterClip from "../../assets/timeline-filtering-preview.mp4";
 import filterPoster from "../../assets/timeline-filtering-preview-poster.webp";
 import compareClip from "../../assets/compare-scenarios-preview.mp4";
 import comparePoster from "../../assets/compare-scenarios-preview-poster.webp";
+import copyAndPostHome from "../../assets/copy-and-post-home.webp";
 import libraryClip from "../../assets/component-library-preview.mp4";
 import libraryPoster from "../../assets/component-library-preview-poster.webp";
 
 const clipStage = (tone, clip) => () => (
   <Stage tone={tone}>
     <PreviewClip {...clip} />
+  </Stage>
+);
+
+const CopyAndPostStage = () => (
+  <Stage tone="navy">
+    <img
+      src={copyAndPostHome}
+      alt="The Copy and Post home page, with a grid of post templates"
+      width="1600"
+      height="882"
+      loading="lazy"
+    />
   </Stage>
 );
 
@@ -44,6 +57,7 @@ export const stages = {
   }),
   "/work/agent-progress": ProgressStage,
   "/work/agent-evals": EvalStage,
+  "/work/copy-and-post": CopyAndPostStage,
   "/work/capacity-grid": clipStage("slate", {
     src: gridClip,
     poster: gridPoster,

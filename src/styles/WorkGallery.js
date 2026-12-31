@@ -340,6 +340,7 @@ export const Stage = styled.div`
     aspect-ratio: ${(p) => (p.shape === "steps" ? "1 / 1" : "16 / 10")};
   }
 
+  img,
   video {
     position: absolute;
     top: 8%;

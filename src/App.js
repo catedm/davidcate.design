@@ -30,6 +30,7 @@ import {
   TimelineFiltering,
   AgentEvals,
   AgentProgress,
+  CopyAndPost,
   CapacityGrid,
   Mentoring,
   CompareScenarios,
@@ -236,6 +237,7 @@ const App = () => {
           <Route path="/work/component-library" element={<ComponentLibrary />} />
           <Route path="/work/timeline-filtering" element={<TimelineFiltering />} />
           <Route path="/work/agent-progress" element={<AgentProgress />} />
+          <Route path="/work/copy-and-post" element={<CopyAndPost />} />
           <Route path="/work/agent-evals" element={<AgentEvals />} />
           <Route path="/work/capacity-grid" element={<CapacityGrid />} />
           <Route path="/work/mentoring" element={<Mentoring />} />

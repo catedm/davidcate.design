@@ -1,7 +1,7 @@
 import React from "react";
 import { Card as CardFace, Icons, Button, ButtonGroup } from "../styles";
 
-const Card = ({ setResumeLayout, setPortfolioLayout, onOpenCaseStudy }) => {
+const Card = ({ setResumeLayout, setPortfolioLayout, caseStudyTitle, onOpenCaseStudy }) => {
   return (
     <>
         <CardFace>
@@ -71,13 +71,15 @@ data-heavy systems, auth platforms, and design systems.</p>
               fontSize: "1.5rem",
               fontFamily: "'Rubik', sans-serif",
               letterSpacing: "0.02em",
+              textAlign: "left",
               transition: "background 0.18s, border-color 0.18s",
             }}
             onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.65)"; }}
             onMouseLeave={e => { e.currentTarget.style.background = "none"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.35)"; }}
           >
             <span style={{ fontSize: "1rem" }}>▶</span>
-            <span><strong style={{ fontWeight: 600 }}>Latest Case Study:</strong> Scenario Planning Filters</span>
+            <span><strong style={{ display: "block", fontWeight: 600 }}>Latest Case Study</strong>{" "}
+              {caseStudyTitle}</span>
           </button>
         )}
         </CardFace>

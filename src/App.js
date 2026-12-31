@@ -32,7 +32,7 @@ import { findPortfolioItem } from "./data/portfolioItems";
 import { findWorkPage } from "./data/workPages";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 
-const LATEST_CASE_STUDY_ID = "scenario-planning-filters";
+const LATEST_CASE_STUDY = findWorkPage("/work/agent-progress"); // on the home page
 const SITE_TITLE = "David Cate";
 
 // Browser-tab title for the current path.
@@ -142,7 +142,8 @@ const App = () => {
                 <Card
                   setResumeLayout={() => navigate("/resume")}
                   setPortfolioLayout={() => navigate("/portfolio")}
-                  onOpenCaseStudy={() => navigate(`/portfolio/${LATEST_CASE_STUDY_ID}`)}
+                  caseStudyTitle={LATEST_CASE_STUDY.title}
+                  onOpenCaseStudy={() => navigate(LATEST_CASE_STUDY.path)}
                 />
               </LeftCol>
           </FlexWrapper>

@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { CaseVideo } from "./work/CaseVideo";
 import { ClipChapters } from "../styles";
 
 const timestamp = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -16,19 +17,14 @@ const ClipPlayer = ({ src, poster, label, chapters, width, height }) => {
 
   return (
     <>
-      <video
+      <CaseVideo
         ref={videoRef}
-        controls
-        muted
-        playsInline
-        preload="none"
+        src={src}
         poster={poster}
         width={width}
         height={height}
-        aria-label={label}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+        label={label}
+      />
       <ClipChapters aria-label="Jump to a moment in the recording">
         {chapters.map(({ at, title }) => (
           <li key={at}>

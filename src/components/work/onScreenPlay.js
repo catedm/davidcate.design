@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ClipToggle } from "../../styles";
 
-const prefersStill = () =>
+export const prefersStill = () =>
   Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 // Whether something that moves by itself should be moving: it is on screen, and

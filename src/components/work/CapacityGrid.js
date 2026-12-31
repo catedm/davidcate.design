@@ -1,5 +1,6 @@
 import React from "react";
 import { WorkPage } from "./WorkPage";
+import { CaseVideo } from "./CaseVideo";
 import { Media } from "../../styles";
 import loadVideo from "../../assets/capacity-grid-before-after.mp4";
 import loadPoster from "../../assets/capacity-grid-before-after-poster.webp";
@@ -26,18 +27,13 @@ const CapacityGrid = () => (
       recordings of the same plan loading before and after the fix.
     </p>
     <Media>
-      <video
-        controls
-        muted
-        playsInline
-        preload="none"
+      <CaseVideo
+        src={loadVideo}
         poster={loadPoster}
         width="1280"
         height="1000"
-        aria-label="Two recordings of the same capacity grid loading, one above the other. Before the fix, rows fill in one at a time and the last arrives after 18.2 seconds. After it, most rows fill in within 2 seconds and the last at 4.3 seconds."
-      >
-        <source src={loadVideo} type="video/mp4" />
-      </video>
+        label="Two recordings of the same capacity grid loading, one above the other. Before the fix, rows fill in one at a time and the last arrives after 18.2 seconds. After it, most rows fill in within 2 seconds and the last at 4.3 seconds."
+      />
       <figcaption>
         The same plan, before and after, at normal speed. 21 seconds, no sound.
       </figcaption>

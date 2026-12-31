@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { WorkPage } from "./WorkPage";
+import { CaseVideo } from "./CaseVideo";
 import { ModeToggle } from "./ModeToggle";
 import { AgentChat, useChatTick } from "./AgentChat";
 import { PlayToggle, useOnScreenPlay } from "./onScreenPlay";
@@ -98,18 +99,13 @@ const AgentProgress = () => (
     intro="At Smartsheet I led a customer-facing feature that shows what an AI agent is working on during a long analysis. I wrote the backend plan and built it with two other engineers."
   >
     <Media>
-      <video
-        controls
-        muted
-        playsInline
-        preload="none"
+      <CaseVideo
+        src={demoClip}
         poster={demoPoster}
         width="1300"
         height="690"
-        aria-label="A chat where someone asks which sheets have missing data, stale updates or duplicate rows. The status goes from Analyzing, Thinking and Reviewing Info to sentences about what the agent is doing, such as “Now let me get the detailed findings from each audit”. Then a table of results appears."
-      >
-        <source src={demoClip} type="video/mp4" />
-      </video>
+        label="A chat where someone asks which sheets have missing data, stale updates or duplicate rows. The status goes from Analyzing, Thinking and Reviewing Info to sentences about what the agent is doing, such as “Now let me get the detailed findings from each audit”. Then a table of results appears."
+      />
       <figcaption>
         The real product, with test data. Cut and sped up from about three minutes, with names covered.
         22 seconds, no sound.

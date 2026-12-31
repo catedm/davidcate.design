@@ -39,6 +39,18 @@ export const workPages = [
     tags: ["LLM evals", "Local test harness", "Agent launch"],
   },
   {
+    path: "/work/copy-and-post",
+    skill: "Startup and full-stack",
+    company: "Copy and Post",
+    title: "Copy and Post",
+    headline: "Co-founding a product that posts to social media for real estate agents",
+    lead: "Hundreds",
+    result: "of posts published a week",
+    summary:
+      "I led the technical side: the app, the billing, an AI caption tool and the scheduler that sends each post on time.",
+    tags: ["React and TypeScript", "AWS Lambda", "OpenAI", "Stripe"],
+  },
+  {
     path: "/work/compare-scenarios",
     skill: "Customer advocacy",
     company: "Smartsheet",

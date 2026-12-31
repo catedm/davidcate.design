@@ -3,6 +3,7 @@ import { INK, SOFT, RULE, DEPT, sans } from "./palette";
 
 const GOOD = "#1d6b3a";
 const BAD = "#a11212";
+const LINK = "#1d3169";
 
 /* Two figures side by side */
 
@@ -266,5 +267,49 @@ export const AgentItems = styled.ol`
   }
   li[data-hidden="true"] span {
     font-family: ${sans};
+  }
+`;
+
+export const CaptionFields = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 1rem;
+  }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid ${SOFT};
+    border-radius: 4px;
+    background: #fff;
+    color: ${INK};
+    font: 400 1.0625rem ${sans};
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const CaptionPreview = styled.div`
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid ${RULE};
+  overflow-wrap: anywhere;
+
+  && p {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  && p.tags {
+    margin-top: 0.75rem;
+    color: ${LINK};
   }
 `;

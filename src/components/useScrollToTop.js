@@ -1,13 +1,13 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useNavigationType } from "react-router-dom";
 
 // Start a newly opened page at its top. Back and forward keep the browser's
-// own scroll position.
+// own scroll position, and so does a change of address within the page.
 const useScrollToTop = () => {
-  const navigationType = useNavigationType();
+  const openedBy = useRef(useNavigationType());
   useLayoutEffect(() => {
-    if (navigationType !== "POP") window.scrollTo(0, 0);
-  }, [navigationType]);
+    if (openedBy.current !== "POP") window.scrollTo(0, 0);
+  }, []);
 };
 
 export { useScrollToTop };

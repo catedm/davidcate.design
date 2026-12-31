@@ -1,14 +1,25 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useScrollToTop } from "../useScrollToTop";
-import { GalleryPage, GalleryNav, Gallery, Piece, PieceText } from "../../styles";
+import { GalleryPage, GalleryNav, FilterChips, Gallery, Piece, PieceText } from "../../styles";
 import { workPages } from "../../data/workPages";
 import { SpaceBackdrop } from "./SpaceBackdrop";
 import { stages } from "./stages";
 
+const ALL = "All";
+const CATEGORIES = [ALL, ...new Set(workPages.map(({ skill }) => skill))];
+
 const WorkIndex = () => {
   useScrollToTop();
   const [still, setStill] = useState(false);
+  // The category is in the address, so a filtered page can be linked to, and the
+  // back button returns to it from a case study.
+  const [params, setParams] = useSearchParams();
+  const asked = params.get("category");
+  const category = CATEGORIES.includes(asked) ? asked : ALL;
+  const shown = workPages.filter(({ skill }) => category === ALL || skill === category);
+  const choose = (name) =>
+    setParams(name === ALL ? {} : { category: name }, { replace: true, preventScrollReset: true });
   return (
     <GalleryPage>
       <SpaceBackdrop paused={still} />
@@ -31,8 +42,19 @@ const WorkIndex = () => {
         </p>
       </header>
 
+      <FilterChips role="group" aria-label="Filter work by category">
+        {CATEGORIES.map((name) => (
+          <button key={name} type="button" aria-pressed={name === category} onClick={() => choose(name)}>
+            {name}
+          </button>
+        ))}
+        <span role="status">
+          Showing {shown.length} of {workPages.length}
+        </span>
+      </FilterChips>
+
       <Gallery>
-        {workPages.map(({ path, skill, company, headline, lead, result, summary, tags }) => {
+        {shown.map(({ path, skill, company, headline, lead, result, summary, tags }) => {
           const Stage = stages[path];
           return (
             <Piece key={path}>

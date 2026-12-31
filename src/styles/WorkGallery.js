@@ -24,9 +24,13 @@ export const GalleryPage = styled.main`
   color: #fff;
   font-family: ${sans};
 
+  @media (min-width: 1101px) {
+    padding: 0 6rem;
+  }
+
   > header,
   > footer {
-    max-width: 1400px;
+    max-width: 1336px;
     margin: 0 auto;
   }
   > header {
@@ -134,10 +138,59 @@ export const GalleryNav = styled.nav`
   }
 `;
 
+export const FilterChips = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  max-width: 1336px;
+  margin: 0 auto 3rem;
+
+  button {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font: 400 1.0625rem ${sans};
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: #fff;
+  }
+  button[aria-pressed="true"] {
+    border-color: #fff;
+    background: #fff;
+    color: ${INK};
+  }
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* One row that scrolls sideways, out to both edges of the screen. */
+  @media (max-width: 710px) {
+    flex-wrap: nowrap;
+    margin: 0 calc(-1 * clamp(1.25rem, 5vw, 4rem)) 2.5rem;
+    padding: 0.25rem clamp(1.25rem, 5vw, 4rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+`;
+
 export const Gallery = styled.div`
   display: grid;
   gap: 1.5rem;
-  max-width: 1448px;
+  max-width: 1384px;
   margin: 0 auto;
 
   ${STACK} {

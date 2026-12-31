@@ -15,6 +15,18 @@ export const workPages = [
     tags: ["Product UI", "Synced filters", "Early access feedback"],
   },
   {
+    path: "/work/agent-progress",
+    skill: "Agent experience",
+    company: "Smartsheet",
+    title: "An agent that says what it’s doing",
+    headline: "Showing people what an AI agent is doing while they wait",
+    lead: "Live updates",
+    result: "during a long analysis, instead of just “Analyzing”",
+    summary:
+      "I led this customer-facing feature, wrote the backend plan and built it with two other engineers.",
+    tags: ["Agent UX", "Full-stack", "Async tasks"],
+  },
+  {
     path: "/work/agent-evals",
     skill: "AI evaluation",
     company: "Smartsheet",

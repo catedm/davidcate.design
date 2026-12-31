@@ -229,3 +229,42 @@ export const ColumnList = styled.ul`
     font-weight: 600;
   }
 `;
+
+export const AgentItems = styled.ol`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 3.75rem;
+    padding: 0.5rem 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+  li + li {
+    border-top: 1px solid ${RULE};
+  }
+  strong {
+    font-weight: 600;
+  }
+  li[data-type="Plan"] strong {
+    color: ${GOOD};
+  }
+  li:not([data-type="Plan"]) span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+  li[data-hidden="true"],
+  li[data-hidden="true"] strong {
+    color: ${SOFT};
+    font-weight: 400;
+  }
+  li[data-hidden="true"] span {
+    font-family: ${sans};
+  }
+`;

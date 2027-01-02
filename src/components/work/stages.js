@@ -3,6 +3,7 @@ import { PreviewClip } from "./PreviewClip";
 import { EvalStage } from "./EvalStage";
 import { ProgressStage } from "./ProgressStage";
 import { ReleaseStage } from "./ReleaseStage";
+import { LoginStage } from "./LoginStage";
 import { Stage, ReviewField } from "../../styles";
 import scenarioClip from "../../assets/scenario-planning-preview.mp4";
 import scenarioPoster from "../../assets/scenario-planning-preview-poster.webp";
@@ -58,6 +59,7 @@ export const stages = {
   "/work/agent-progress": ProgressStage,
   "/work/agent-evals": EvalStage,
   "/work/copy-and-post": CopyAndPostStage,
+  "/work/login": LoginStage,
   "/work/capacity-grid": clipStage("slate", {
     src: gridClip,
     poster: gridPoster,

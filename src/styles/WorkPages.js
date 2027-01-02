@@ -313,3 +313,24 @@ export const CaptionPreview = styled.div`
     color: ${LINK};
   }
 `;
+
+export const SignInCard = styled.div`
+  box-sizing: border-box;
+  max-width: 20rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 1px solid ${RULE};
+  border-radius: 8px;
+
+  && p {
+    margin: 0;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid ${SOFT};
+    border-radius: 4px;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+  button {
+    width: 100%;
+  }
+`;

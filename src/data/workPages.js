@@ -51,6 +51,18 @@ export const workPages = [
     tags: ["React and TypeScript", "AWS Lambda", "OpenAI", "Stripe"],
   },
   {
+    path: "/work/login",
+    skill: "Login and CI/CD",
+    company: "Smartsheet",
+    title: "Rebuilding the login",
+    headline: "Rebuilding the login, and making each change easy to review",
+    lead: "Live previews",
+    result: "of a branch on the real site, before it’s merged",
+    summary:
+      "I rebuilt the login interface from scratch, then built the pipeline and the quality checks behind it.",
+    tags: ["React and TypeScript", "Vite", "CI/CD", "Branch previews"],
+  },
+  {
     path: "/work/compare-scenarios",
     skill: "Customer advocacy",
     company: "Smartsheet",

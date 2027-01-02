@@ -30,7 +30,8 @@ const Mentoring = () => (
       <li>I wrote my team’s guidelines for how we test.</li>
       <li>
         I designed the frontend architecture for a new login experience and set its TypeScript
-        standards, then handed it over with documentation and knowledge-sharing sessions.
+        standards, then handed it over with documentation and knowledge-sharing sessions.{" "}
+        <Link to="/work/login">Read about the login</Link>.
       </li>
       <li>I’m the person my product area comes to with frontend questions.</li>
     </ul>

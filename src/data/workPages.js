@@ -51,6 +51,18 @@ export const workPages = [
     tags: ["React and TypeScript", "AWS Lambda", "OpenAI", "Stripe"],
   },
   {
+    path: "/work/login",
+    skill: "Login and security",
+    company: "Smartsheet",
+    title: "Rebuilding the login",
+    headline: "Moving a login out of a monolith, without loosening security",
+    lead: "One flow",
+    result: "from email to verification code, in its own React app",
+    summary:
+      "I built the interface, wrote the first API contracts and kept people’s emails out of browser storage.",
+    tags: ["React and TypeScript", "API contracts", "Secure sessions", "CI/CD"],
+  },
+  {
     path: "/work/compare-scenarios",
     skill: "Customer advocacy",
     company: "Smartsheet",
